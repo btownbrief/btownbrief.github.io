@@ -256,11 +256,33 @@ What did {n} do on the best birthday ever?
 What would {n} teach if they had to teach a class tomorrow?`);
 
 // You Two: each one finishes "Have you ever...". After > is what the matched people get asked.
-export const EVER = L(`been in a parade>What were you, a marcher or a float?
+export const EVER = L(`built a dam across a stream>How long did it hold?
+used something that wasn't a sled as a sled>What was it, and could it steer?
+given a wild animal a name>What was it called?
+followed GPS somewhere clearly wrong>When did you stop believing it?
+had a neighbor's pet let itself in>How long did it stay?
+been nibbled by a goat>What was it after?
+mistaken a coat, a stump or a statue for a person>Did you say anything to it?
+opened a soda that sprayed somebody else>Who got it worst?
+kept a snowball in the freezer>What was the plan?
+worn a Halloween costume over a winter coat>What were you supposed to be?
+fetched the ball because the dog wouldn't>Who was training who?
+looked for something while holding it>What was it, and for how long?
+had a hat blow away and chased it>Did you get it back?
+waited in the wrong line>What did you think it was for?
+ridden in a car with something forgotten on the roof>What was up there?
+ridden in a car packed with furniture>Where did your legs go?
+gotten stuck in a bathroom>How did you get out?
+gotten stuck up a tree>How did you get down?
+lost a whole meal to a pet>What did it get?
+eaten a flower on purpose>What did it taste like?
+scored a goal for the other team>Did anybody still cheer?
+brought an animal home without asking>What did you say when you got caught?
+stopped a car to let a bug out>What kind of bug earns that?
+been in a parade>What were you, a marcher or a float?
 been stuck in an elevator>Who were you stuck with?
 met somebody famous>What did you say to them?
 won a contest>What did you win?
-broken a bone doing something dumb>How dumb, exactly?
 been on TV>What were you doing when the camera found you?
 milked a cow>How did the cow feel about it?
 fallen asleep at a movie theater>What movie was it?
@@ -272,7 +294,6 @@ lived in another country>What do you still miss from there?
 ridden a horse>Who was in charge, you or the horse?
 been locked out in socks or pajamas>Who saw you?
 sung karaoke in front of strangers>What's your song?
-found money on the ground and still remember it>What did you spend it on?
 been in a play>What was your part?
 tried a do-it-yourself haircut>How many days until it looked okay?
 gotten lost in the woods>How did you get out?
@@ -384,7 +405,9 @@ been caught outside in a hailstorm>Where did you hide?
 landed in a creek trying to jump across>How close did you get?
 helped pull off an April Fools' joke>What was your job?
 found something missing for over a year>Where had it been hiding?`).map((x) => { const [t, ask] = x.split('>'); return { t, ask }; });
-export const EVER_LOCAL = L(`eaten at Vermont Pub & Brewery before it closed>What should go in there now?
+export const EVER_LOCAL = L(`heard a frozen lake boom>What did you think it was?
+been handed a giant zucchini by somebody>Where did it end up?
+eaten at Vermont Pub & Brewery before it closed>What should go in there now?
 been to Kountry Kart Deli after midnight>What did you order?
 sat at the Venetian Soda Lounge before it closed>What place did you not visit enough before it was gone?
 skied or ridden at Bolton Valley>Who taught you, or tried to?
@@ -464,7 +487,9 @@ G|How many centimeters wide was the gap Truffles the guinea pig jumped across in
 
 export const FOOD = ['What do you order when you can\'t decide?', 'What\'s the worst thing you ever ordered?', 'What food did you hate as a kid and love now?', 'What place that closed do you still miss?', 'What\'s the one dish you make that people ask for?', 'What would you eat every day if nobody judged you?', 'Who here would send food back?', 'What\'s the best meal you\'ve had this year?', 'What do you always steal off somebody else\'s plate?', 'Best breakfast around here. Fight about it.', 'What\'s a weird food combination you\'ll defend?'];
 // What the spinner asks you. Everybody can answer these, including kids and people who just met.
-export const SPIN = [...FOOD.filter((x) => x.endsWith('?') && !x.startsWith('Who here')), ...NUMS.map((x) => x.ask)];
+// These only make sense after a Close Enough fact, or get a cute answer and no story.
+const SKIP = new Set(["What would you keep at the top of your own lighthouse?", "What would you love to read inside your next fortune cookie?", "What would you carve into a pumpkin that big?", "What would you build out of a mountain of scrap wood?", "What would you hope to spot from a little submarine?", "What trick would you perform in a circus?", "How would you decorate a car for a parade?", "What snack would you save for the last mile?", "What design would you paint on a snowboard?", "What two places would you connect with a secret bridge?", "What would you put on a sign to cheer someone on?", "Which two flavors would you stack together?", "What else in your house would you put wheels on?", "What would you collect if you had a whole room to fill?", "What would you hide halfway down a stack of pancakes?", "What would you reach for if you were as tall as a giraffe?", "What would you name a helicopter you sent to Mars?", "Which animal would you pick first for your basketball team?", "How would you get a watermelon that big to a picnic?", "Which chore would you turn into a race?"]);
+export const SPIN = [...FOOD.filter((x) => x.endsWith('?') && !x.startsWith('Who here')), ...NUMS.map((x) => x.ask), ...`What food have you tried and tried, and still don't like?|What does everybody seem to love that you just don't get?|What tiny thing will you argue about every time?|What have you lent out that never came back?|What surprised you about winter here?|What noise does your home make that would scare a guest?|What's the strangest thing in your bag, car or pockets right now?|What have you cooked that nobody could eat?|What did you once get blamed for that wasn't your fault?|What's the most Vermont thing you've seen lately?|What's the longest you've ever waited for something silly?|What song is stuck in your head for life?|What did you do the last time the power went out?|What small thing are you weirdly good at?|What got thrown out that you still want back?|What's the most lost you've ever been?|What's the farthest you've ever gone just to eat something?|What smell takes you straight back to a place?|What thing is always too hard to open?|When does a snack become dinner?|When does snow stop being pretty?|What's the worst part of eating outside?|What ruins a movie ending?|How big should a small ice cream be?|When does a muffin become cake?|What do you own that only works if you know the trick?|Where should glitter be allowed?|Who gets the biggest slice of cake?|When does a walk become a hike?|What story does your family tell about you way too often?`.split('|')].filter((q) => !SKIP.has(q));
 
 // Read My Mind: prompt|one finger|two fingers
 export const MIND = `Pick a button for your pillow.|Five more minutes of the same dream|Flip to the cool side

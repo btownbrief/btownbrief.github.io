@@ -6,7 +6,7 @@ import * as S from './spin.js';
 import * as F from './grab.js';
 
 const COLOR = ['Red', 'Blue', 'Green', 'Orange', 'Purple', 'Pink', 'Teal', 'Brown', 'Gold', 'Navy'], MAX = 10;
-const load = () => { const t = store.get('table-map', null); return t && Array.isArray(t.seats) ? t : { seats: [], st: {}, how: 'any' }; };
+const load = () => { const t = store.get('table-map', null); return t && Array.isArray(t.seats) ? t : { seats: [], st: {}, how: 'turns' }; };
 let T = load(), arrow = 0;
 const save = () => store.set('table-map', T);
 export const label = (s) => s.n || COLOR[s.c];
@@ -24,7 +24,8 @@ const add = (a) => {
   T.seats.push({ id: 's' + Date.now().toString(36) + c, n: '', c, a: S.norm(a), s: 0 }); save(); buzz(20);
 };
 // Tap a gap to add somebody. Drag a dot to move it. Drag anywhere else to turn the whole map when the phone's been moved.
-function wire(redraw, edit) {
+function wire(redraw, edit, tap) {
+  const person = (id) => (tap ? tap(id) : openPerson(id, redraw));
   const m = $('#tm'); if (!m) return; let d = null;
   const at = (e) => { const r = m.getBoundingClientRect(); return S.norm(Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180 / Math.PI); };
   m.onpointerdown = (e) => { if (e.target.closest('.hub')) return; const id = e.target.closest('.dot')?.dataset.id; d = { id, a: at(e), x: e.clientX, y: e.clientY, was: T.seats.map((s) => s.a), arr: arrow, moved: false }; try { m.setPointerCapture(e.pointerId); } catch { /* old browser */ } };
@@ -34,11 +35,11 @@ function wire(redraw, edit) {
     if (!d.id) { arrow = d.arr + by; $('#ar').style.transform = `rotate(${arrow}deg)`; }
     m.querySelectorAll('.dot').forEach((el) => { const s = T.seats.find((x) => x.id === el.dataset.id), [l, t] = pos(s.a).split(';'); el.style.left = l.slice(5); el.style.top = t.slice(4); });
   };
-  m.onpointerup = (e) => { const was = d; d = null; if (!was) return; if (was.moved) return save(); if (was.id) return person(was.id, redraw); if (edit) { add(at(e)); redraw(); } };
+  m.onpointerup = (e) => { const was = d; d = null; if (!was) return; if (was.moved) return save(); if (was.id) return person(was.id); if (edit) { add(at(e)); redraw(); } };
   m.onpointercancel = () => { d = null; save(); };
-  m.querySelectorAll('.dot').forEach((el) => { el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); person(el.dataset.id, redraw); } }; });
+  m.querySelectorAll('.dot').forEach((el) => { el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); person(el.dataset.id); } }; });
 }
-function person(id, redraw) {
+function openPerson(id, redraw) {
   const s = by(id); if (!s) return;
   const keep = () => { const i = $('#pn'); if (i) s.n = i.value.trim().slice(0, 12); save(); };
   const done = () => { keep(); closeSheet(); redraw(); };
@@ -144,16 +145,16 @@ export function spin() {
   };
 
   const ask = () => {
-    let who = null, q = '';
+    let who = null, q = '', beat = false;
     const next = () => draw('spin-q', D.SPIN);
     const show = (busy) => {
       const s = who && by(who); if (!s) who = null;
-      screen(g, `<h2 class="${s ? 'pop' : ''}">${busy ? 'Round and round…' : s ? `${esc(label(s))}!` : 'Tap the middle to spin'}</h2>${mapHtml('Spin', s ? [s.id] : [])}${s ? `<p class="paper lead pop"><span>${esc(q)}</span></p><div class="two"><button class="btn w" data-do="swap">Different question</button><button class="btn w" data-do="point">Give a point</button></div>` : '<p class="lead ctr">It points at a real person. Everybody has the same chance.</p>'}<div class="mid"></div><div class="seg" role="group" aria-label="Who can it land on?">${HOW.map(([k, t]) => `<button data-do="mode" data-v="${k}" aria-pressed="${T.how === k}">${t}</button>`).join('')}</div>${foot}`);
-      on({ ...a, spin: go, menu: () => { if (!going) menu(); }, swap: () => { q = next(); show(); }, point: () => { s.s = (s.s || 0) + 1; save(); buzz(40); show(); }, mode: (k) => { if (going) return; T.how = k; save(); show(); }, edit: () => { if (!going) { who = null; setup(g, a, () => show()); } } });
-      wire(() => show(), false);
+      screen(g, `<h2 class="${s ? 'pop' : ''}">${busy ? 'Round and round…' : beat ? 'Who can beat that?' : s ? `${esc(label(s))}!` : 'Tap the middle to spin'}</h2>${mapHtml('Spin', s ? [s.id] : [])}${beat ? `<p class="paper lead"><span>${esc(q)}</span></p><p class="lead"><b>Got a better one? Tell it.</b> Then tap the dot of whoever told the best one.</p><button class="link" data-do="nobeat">Skip the point</button>` : s ? `<p class="paper lead pop"><span>${esc(q)}</span></p><div class="two"><button class="btn w" data-do="swap">Different question</button><button class="btn w" data-do="beat">Who can beat that?</button></div>` : '<p class="lead ctr">It points at a real person. Everybody has the same chance.</p>'}<div class="mid"></div><div class="seg" role="group" aria-label="Who can it land on?">${HOW.map(([k, t]) => `<button data-do="mode" data-v="${k}" aria-pressed="${T.how === k}">${t}</button>`).join('')}</div>${foot}`);
+      on({ ...a, spin: go, menu: () => { if (!going) menu(); }, swap: () => { q = next(); show(); }, beat: () => { beat = true; show(); }, nobeat: () => { beat = false; who = null; show(); }, mode: (k) => { if (going) return; T.how = k; save(); show(); }, edit: () => { if (!going) { who = null; setup(g, a, () => show()); } } });
+      wire(() => show(), false, beat && ((id) => { const w = by(id); if (!w) return; w.s = (w.s || 0) + 1; save(); buzz(40); beat = false; who = null; show(); }));
     };
     const go = () => {
-      if (going || T.seats.length < 2) return; who = null; show(true); $('#tm').style.pointerEvents = 'none';
+      if (going || T.seats.length < 2) return; who = null; beat = false; show(true); $('#tm').style.pointerEvents = 'none';
       send(S.choose(T.seats, T.how, T.st), (s) => { who = s.id; q = next(); show(); });
     };
     show();

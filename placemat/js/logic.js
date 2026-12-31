@@ -114,8 +114,8 @@ function menu(r, rnd) {
   r.phase = 'order';
 }
 function dealTaps(r, rnd) {
-  const g = r.g; g.in = {};
-  g.taps = shuffle([...deal(r, 'ever', EVER, g.tries ? 8 : 12, rnd), ...deal(r, 'local', EVER_LOCAL, g.tries ? 2 : 4, rnd)], rnd); r.phase = 'tap';
+  const g = r.g, n = live(r).length, few = (a, b, c) => (n < 5 ? a : n < 6 ? b : c); g.in = {}; // bigger tables match sooner, so they tap less
+  g.taps = shuffle([...deal(r, 'ever', EVER, g.tries ? 8 : few(12, 9, 7), rnd), ...deal(r, 'local', EVER_LOCAL, g.tries ? 2 : few(4, 3, 3), rnd)], rnd); r.phase = 'tap';
 }
 // Only 2 or 3 matching people make a round. If just one person said yes, nobody is ever told.
 function findPairs(r, got, rnd) {
@@ -146,8 +146,9 @@ export const isDone = (r, id) => !!r.g && (r.g.in[id] !== undefined || (r.phase 
 // Returns null when accepted, or a short reason the player can read.
 export function submit(r, id, v, rnd = Math.random) {
   const g = r.g;
+  if (r.kind === 'clue' && r.phase === 'clues' && v === 'swap' && Object.keys(g.in).length > 1) return 'Too late, somebody already started on this one.';
   if (r.kind === 'clue' && g && live(r).includes(id) && clueMove(r, id, v, rnd)) return null;
-  if (r.kind === 'tall' && r.phase === 'write' && v === 'swap' && live(r).includes(id)) { if (!Object.keys(g.in).length) { g.items[g.round] = deal(r, 'tall', TALL, 1, rnd)[0]; g.tries = (g.tries || 0) + 1; } return null; }
+  if (r.kind === 'tall' && r.phase === 'write' && v === 'swap' && live(r).includes(id)) { if (Object.keys(g.in).length) return 'Too late, somebody already started on this one.'; g.items[g.round] = deal(r, 'tall', TALL, 1, rnd)[0]; g.tries = (g.tries || 0) + 1; return null; }
   if (!g || !COLLECT.includes(r.phase) || !g.ps.includes(id)) return 'Not right now.';
   if (g.in[id] !== undefined) return null;
   if (r.phase === 'clues') {

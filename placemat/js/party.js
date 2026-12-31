@@ -226,7 +226,7 @@ tap() {
     },
     guess() {
       const left = V.count - (V.mine ? 1 : 0); pick = { ids: [], left }; const n = V.count === 2 ? 'Two' : 'Three';
-      return `<p class="lead">${rd()}</p><h2>${V.act === 2 ? `${n} people here said “${esc(V.t)}.”` : `${n} people here have ${esc(V.t)}.`}</h2><p class="paper lead"><span>${V.mine ? `<b>Shh, you're one of them.</b> ${left > 1 ? 'Who are the other two?' : 'Who\'s the other?'}` : `<b>Not you, so who?</b> Pick ${left === 2 ? 'two' : 'three'}. Ask them something sneaky.`}</span></p><div class="${V.players.length > 5 ? 'grid2' : 'stack'}">${V.players.filter((p) => !p.sits && p.id !== V.me).map((p) => `<button class="opt" data-do="who" data-v="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('')}</div><p class="err" id="er" role="alert" hidden></p><button class="btn y" id="sd" data-do="lockwho">Lock it in</button>`;
+      return `<p class="lead">${rd()}</p><h2>${V.act === 2 ? `${n} people here said “${esc(V.t)}.”` : `${n} people here have ${esc(V.t)}.`}</h2><div id="talk" class="stack"><p class="paper lead"><span>${V.mine ? `<b>Shh, it's you${left > 1 ? ' and two others' : ' and somebody else'}.</b> Ask around like everybody else. If they ask you, you're allowed to lie.` : `<b>It isn't you.</b> Ask anybody one question about it, out loud. They're allowed to lie.`}</span></p><button class="btn y" data-do="asked" id="rg" hidden>Ready to guess</button></div><div id="names" class="stack" hidden><p class="lead">${V.mine ? (left > 1 ? 'Who are the other two?' : 'Who\'s the other?') : `So who is it? Pick ${left === 2 ? 'two' : 'three'}.`}</p><div class="${V.players.length > 5 ? 'grid2' : 'stack'}">${V.players.filter((p) => !p.sits && p.id !== V.me).map((p) => `<button class="opt" data-do="who" data-v="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('')}</div><p class="err" id="er" role="alert" hidden></p><button class="btn y" id="sd" data-do="lockwho">Lock it in</button></div>`;
     },
     pick() {
       pick = { q: null };
@@ -264,7 +264,7 @@ tap() {
       if (V.kind === 'pair') {
         const { who, votes } = V.res, right = V.players.filter((p) => votes[p.id]?.every((x) => who.includes(x)));
         const second = V.by ? who.filter((x) => !V.by.includes(x)) : [];
-        return `<p class="lead">${V.act === 2 ? `“${esc(V.t)}”` : `They have both ${esc(V.t)}`}</p><p class="big pop">${list(who.map(nm))}!</p><p class="paper lead pop"><b>${who.includes(V.me) ? 'That\'s you. ' : ''}${V.act === 2 ? (second.length ? `${V.by.map(nm).join(' and ')} wrote it. ${list(second.map(nm))} said same here.` : 'You wrote the same thing!') : V.ask ? esc(V.ask) : 'What happened?'}</b> ${V.act === 2 ? 'Explain yourselves.' : 'Compare stories. No rush.'}</p><p class="lead">${right.length ? `${list(right.map((p) => esc(p.name)))} saw it coming.` : 'Nobody saw that coming.'}</p>${foot.replace('Next round', 'Next one').replace('Final scores', V.act === 1 ? 'Now write your own' : 'What we have in common')}`.replace('have both', who.length > 2 ? 'have all' : 'have both');
+        return `<p class="lead">${V.act === 2 ? `“${esc(V.t)}”` : `They have both ${esc(V.t)}`}</p><p class="big pop">${list(who.map(nm))}!</p><p class="paper lead pop"><b>${who.includes(V.me) ? 'That\'s you. ' : ''}${V.act === 2 ? (second.length ? `${V.by.map(nm).join(' and ')} wrote it. ${list(second.map(nm))} said same here.` : 'You wrote the same thing!') : V.ask ? esc(V.ask) : 'What happened?'}</b> ${V.act === 2 ? 'Explain yourselves.' : 'Compare stories. No rush.'}</p><p class="lead">${right.length ? `${list(right.map((p) => esc(p.name)))} saw it coming.` : (who.includes(V.me) ? 'You fooled everybody.' : 'They fooled everybody.')}</p>${foot.replace('Next round', 'Next one').replace('Final scores', V.act === 1 ? 'Now write your own' : 'What we have in common')}`.replace('have both', who.length > 2 ? 'have all' : 'have both');
       }
       if (V.kind === 'likely') {
         const t = V.res.tally, top = V.players.filter((p) => t[p.id]).sort((a, b) => t[b.id] - t[a.id]);
@@ -315,6 +315,7 @@ tap() {
     closeSheet(); screen(g, wait ? waiting() : body[v.phase]()); scrollTo(0, y); netState(netEl);
     if (!isHost() && v.playing && collect && v.kind && !store.get('knows-' + v.kind)) { store.set('knows-' + v.kind, 1); how(g); } // the host saw the rules before starting; show everyone else once
     if (!wait && v.phase === 'tap') { const t = store.get('taps'); if (t?.k === v.key && t.q?.length === pick.q.length && t.a.length < t.q.length) pick = { ...pick, a: t.a, q: t.q }; drawTap(); }
+    if (v.phase === 'guess' && !wait) setTimeout(() => { const b = $('#rg'); if (b && V.key === v.key) b.hidden = false; }, store.get('hurry') ? 0 : 7000); // time to talk before anybody can guess
     if (v.phase === 'hands') { let c = 5; const t0 = Date.now(); const go = () => { const e = $('#cd3'); if (!e || V.key !== v.key) return; c = Math.max(0, 5 - Math.floor((Date.now() - t0 + 60) / 900)); if (c) { e.textContent = c; buzz(40); setTimeout(go, 900); } else { $('#pre').hidden = true; $('#hu').hidden = false; setTimeout(() => { const x = $('#hb'); if (x) x.hidden = false; }, 2200); if (v.mine) { document.querySelector('.play').style.setProperty('--g', '#ffc61a'); document.querySelector('.play').style.setProperty('--on', '#1d2140'); } buzz(v.mine ? [200, 80, 200] : 80); } }; setTimeout(go, 900); }
     if (!wait && v.phase === 'make' && v.draw) P = pad(`pm-${v.code}-${v.key}`);
     on(acts);
@@ -332,6 +333,7 @@ tap() {
     order: (i, b) => { document.querySelectorAll('[data-do=order]').forEach((x) => { x.disabled = true; }); b.setAttribute('aria-pressed', 'true'); send(+i); },
     untap: () => { pick.a.pop(); drawTap(); },
     who: (id) => { const a = pick.ids, i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else { if (a.length >= pick.left) a.shift(); a.push(id); } document.querySelectorAll('[data-do=who]').forEach((b) => b.setAttribute('aria-pressed', a.includes(b.dataset.v))); },
+    asked: () => { $('#talk').hidden = true; $('#names').hidden = false; },
     lockwho: () => send(V.mine ? [V.me, ...pick.ids] : pick.ids.slice()), replay: () => T.do('play', V.kind),
     ask: (i) => { pick.q = +i; document.querySelectorAll('[data-do=ask]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === i)); $('#tx').focus(); },
     skip: () => send(''), send: (f) => send(V.phase === 'pick' ? { q: pick.q, v: String(f.get('v')) } : String(f.get('v'))), senddraw: () => send(P.get()),
