@@ -3,10 +3,12 @@ import { $, esc, on, onLeave, screen, store, how, buzz, stayAwake, sleepOk, draw
 import * as D from './decks.js';
 import { byId } from './games.js';
 import { stories, DECKS } from './news.js';
+import { pickSomebody, seatNames, seatNamed } from './seats.js';
+export { spin } from './seats.js';
 
 const home = () => { location.hash = ''; };
 const base = (g, a) => on({ quit: home, how: () => how(g), ...a });
-const names = () => store.get('names', []);
+const names = () => { const n = store.get('names', []); return n.length ? n : [...new Set(seatNames())]; };
 
 // "Who's playing?" is asked once and remembered for the next game.
 function roster(g, min, max, go) {
@@ -99,13 +101,14 @@ export function faker() {
         const hide = () => { h.innerHTML = cover; };
         h.onpointerdown = show; h.onpointerup = h.onpointercancel = h.onpointerleave = h.onblur = hide; h.oncontextmenu = (e) => e.preventDefault();
         h.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') show(e); }; h.onkeyup = hide;
-        base(g, { ok: () => { if (++i < ps.length) pass(); else talk(); } });
+        base(g, { ok: () => { if (++i < ps.length) pass(); else first(); } });
       };
-      const talk = () => {
-        let f = Math.floor(Math.random() * ps.length); if (!mystery && f === who && Math.random() < .7) f = (f + 1 + Math.floor(Math.random() * (ps.length - 1))) % ps.length; // going first with no word is brutal, so it's rare
+      const talk = (f) => {
         screen(g, `<h2>${esc(ps[f])} goes first</h2><p class="lead">${mystery ? 'Go around. Everybody describes their word a little. Stuck? Say a color. Then go around once more. Starting to think you\'re the odd one out? Blend in.' : 'Go around. Everybody says one word about it, and it has to be new. Too obvious and you help the faker. Too weird and you look like one.'} Then point on three.</p>${mystery ? '' : `<div class="paper"><p class="lead"><b>It's one of these</b></p><div class="chips wl">${d.words.map((w) => `<span>${esc(w)}</span>`).join('')}</div></div>`}<div class="mid"></div><button class="btn y" data-do="show">${mystery ? 'Who had the other word?' : 'Who was the faker?'}</button>`);
         base(g, { show: () => end() });
       };
+      const first = () => { let f = Math.floor(Math.random() * ps.length); if (!mystery && f === who && Math.random() < .7) f = (f + 1 + Math.floor(Math.random() * (ps.length - 1))) % ps.length; // going first with no word is brutal, so it's rare
+        const s = seatNamed(ps[f]); if (s && ps.every(seatNamed)) pickSomebody(g, { quit: home, how: () => how(g) }, { only: s.id, title: 'Phone in the middle. Who goes first?', say: (w) => `${w[0]} goes first!` }, () => talk(f)); else talk(f); };
       const end = () => {
         const foot = `<button class="btn y" data-do="again">Play again</button><button class="btn o" data-do="back">Change the game</button>`;
         screen(g, mystery ? `<div class="mid ctr"><p class="lead">The odd one out was</p><p class="big pop">${esc(ps[who])}</p><p class="paper lead"><span>${esc(ps[who])} had <b>${esc(odd)}</b>.<br>Everyone else had <b>${esc(word)}</b>.</span></p></div>${foot}`
@@ -123,8 +126,8 @@ export function sync() {
   const g = byId('sync'); let t = null, best = store.get('sync-best', 0); onLeave(() => clearTimeout(t));
   const fresh = () => turn(1, ...draw('sync', D.SEEDS, (x) => x[0] + x[1]));
   const turn = (n, a, b) => {
-    screen(g, `<p class="lead">${n === 1 ? 'Everybody plays. No typing, no turns.' : `Try ${n}`}</p>${n === 1 ? `<h2>What one word connects these?</h2><div class="stack"><p class="say ctr">${esc(a)}</p><p class="say ctr">${esc(b)}</p></div>` : '<h2>So close. Pick two of the words you just heard.</h2><p class="lead">Now what one word connects those? Don\'t reuse any.</p>'}<div class="mid"></div><button class="btn y big2" data-do="go">Everybody got one? Go</button>${n > 2 ? '<button class="btn o" data-do="new">Give us new words</button>' : ''}`);
-    base(g, { go: () => count(n), new: fresh });
+    screen(g, `<p class="lead">${n === 1 ? 'Everybody plays. No typing, no turns.' : `Try ${n}`}</p>${n === 1 ? `<h2>What one word connects these?</h2><div class="stack"><p class="say ctr">${esc(a)}</p><p class="say ctr">${esc(b)}</p></div>` : `<h2>${a ? `Connect ${a}'s word and ${b}'s word` : 'So close. Pick two of the words you just heard.'}</h2><p class="lead">${a ? 'You two, say them again. What one word connects them?' : 'Now what one word connects those?'} Don't reuse any.</p>`}<div class="mid"></div>${n > 1 && !a ? '<button class="btn w" data-do="spin">Spin to pick whose words</button>' : ''}<button class="btn y big2" data-do="go">Everybody got one? Go</button>${n > 2 ? '<button class="btn o" data-do="new">Give us new words</button>' : ''}`);
+    base(g, { go: () => count(n), new: fresh, spin: () => pickSomebody(g, { quit: home, how: () => how(g) }, { count: 2, title: 'Whose words?', say: (w) => `${w[0]} and ${w[1]}!`, go: 'Connect those two' }, (w) => turn(n, ...w.map(esc))) });
   };
   const count = (n) => {
     let c = 3; screen(g, `<div class="mid ctr"><p class="count" id="c" aria-live="assertive">3</p></div>`); base(g, {});
@@ -154,10 +157,10 @@ export function close() {
     const add = (v) => { const t = String(v).replace(/[^\d.]/g, ''), x = parseFloat(t); if (t && Number.isFinite(x) && !list.includes(x) && list.length < 10) list.push(x); };
     base(g, { add: (f) => { add(f.get('n')); ask(); $('#nm').focus(); }, drop: (i) => { list.splice(+i, 1); ask(); }, done: () => { add($('#nm').value); if (list.length > 1) choose(); } });
     ask();
-    const choose = () => {
+    const choose = (boss) => {
       list.sort((a, b) => a - b);
-      screen(g, `<h2>Whose number is closest?</h2><p class="lead">${esc(it.q)}</p><p class="lead"><b>On three, everybody points at one. Then settle it and tap the table's pick.</b></p><div class="grid2">${list.map((x) => `<button class="opt ctr num" data-do="pick" data-v="${x}">${say(x)}</button>`).join('')}</div>`);
-      base(g, { pick: (v) => show(+v) });
+      screen(g, `<h2>Whose number is closest?</h2><p class="lead">${esc(it.q)}</p><p class="lead"><b>${boss ? `${esc(boss)} gets the final say. Everybody else, make your case.` : 'On three, everybody points at one. Then settle it and tap the table\'s pick.'}</b></p><div class="grid2">${list.map((x) => `<button class="opt ctr num" data-do="pick" data-v="${x}">${say(x)}</button>`).join('')}</div>${boss ? '' : '<div class="mid"></div><button class="btn o" data-do="spin">Can\'t agree? Spin for it</button>'}`);
+      base(g, { pick: (v) => show(+v), spin: () => pickSomebody(g, { quit: home, how: () => how(g) }, { title: 'Who decides?', say: (w) => `${w[0]} decides!` }, (w) => choose(w[0])) });
     };
     const show = (v) => {
       const off = Math.min(...list.map((x) => Math.abs(x - it.a))), near = list.filter((x) => Math.abs(x - it.a) === off), hit = near.includes(v); if (hit) hits++; n++;

@@ -11,6 +11,9 @@ export const SOLO = [
   { id: 'sync', name: 'In Sync', bg: '#1f6fe0', line: 'Two words show up. On three, everybody says the one word that connects them. Did any two of you match?', meta: '2 or more people. Great with strangers',
     ic: ic(`${face(15, 42, 12, '#ffc61a')}${face(49, 42, 12, '#ffd9b0')}<path d="M8 8h48v14H36l-4 6-4-6H8z" fill="#fff"/><path d="M17 15h30"/>`),
     how: ['The phone shows two words. Everybody thinks of one word that connects them.', 'On the count, all say it out loud at once.', 'If any two people match, you win. High five.', 'No match? Pick two of the words you just heard and connect those.'] },
+  { id: 'spin', name: 'Spin the Table', bg: '#cfe6ff', on: '#1d2140', line: 'Tap where everybody\'s sitting. The arrow spins and points right at one of you, with a question.', meta: '2 to 10 people, phone in the middle. Keeps score too',
+    ic: ic('<circle cx="32" cy="32" r="21" fill="#cfe6ff"/><path d="M32 13l8 14h-4.500v14h-7V27H24z" fill="#ffc61a"/><circle cx="32" cy="6" r="5" fill="#d92b34"/><circle cx="57" cy="38" r="5" fill="#138a4e"/><circle cx="12" cy="50" r="5" fill="#7a3fc4"/>'),
+    how: ['Put the phone in the middle of the table and tap where each person is sitting.', 'Tap the middle to spin. Everybody has the same chance, however you\'re squeezed in.', 'Whoever it points at answers the question, or gets stuck with whatever you decide.', 'Tap a dot to change a name or a score. If the phone gets moved, drag the map around until it lines up.'] },
   { id: 'close', name: 'Close Enough', bg: '#138a4e', line: 'Nobody knows the answer. Everybody guesses anyway. Can the table pick whose number is closest?', meta: '2 to 10 people. Lots of it from around here',
     ic: ic('<path d="M18 14h28v6q8 4 8 12v18q0 8-8 8H18q-8 0-8-8V32q0-8 8-12z" fill="#fff"/><path d="M16 6h32v8H16z" fill="#1f6fe0"/><circle cx="21" cy="48" r="5" fill="#d92b34"/><circle cx="33" cy="49" r="5" fill="#ffc61a"/><circle cx="45" cy="47" r="5" fill="#ef4f8f"/><circle cx="27" cy="38" r="5" fill="#138a4e"/><circle cx="39" cy="37" r="5" fill="#f57a1f"/>'),
     how: ['The phone asks for a number nobody would know. Everybody shouts a guess.', 'Type the guesses in. Then the table picks whichever one it trusts most.', 'You score if you picked the closest. Five questions, one team.'] },
@@ -52,7 +55,7 @@ export const MULTI = [
 ];
 // Cut from the menu on purpose: a few great games beat a pile of okay ones. The code still works.
 const pickFrom = (list, ids) => ids.map((id) => list.find((g) => g.id === id));
-export const ONE = pickFrom(SOLO, ['close', 'sync', 'faker']);
+export const ONE = pickFrom(SOLO, ['spin', 'close', 'sync', 'faker']);
 export const EVERY = pickFrom(MULTI, ['pair', 'fries', 'doodle']);
 export const byId = (id) => [...SOLO, ...MULTI].find((g) => g.id === id);
 

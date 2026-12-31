@@ -7,6 +7,7 @@ import { drawing, pad, padHtml } from './draw.js';
 import { connect, canConnect } from './net.js';
 import { stories } from './news.js';
 import { qrSvg } from './qr.js';
+import { FOOD } from './decks.js';
 import { makePals } from './pals.js';
 export { canConnect };
 
@@ -116,7 +117,6 @@ const BEARDS = [
   ['#f57a1f', [[50, 34, 44], [150, 30, 50], [250, 34, 44], [66, 104, 44], [150, 96, 54], [234, 104, 44], [70, 172, 32], [230, 172, 32], [70, 224, 25], [230, 224, 25], [70, 264, 17], [230, 264, 17], [104, 62, 36], [196, 62, 36]]],
 ];
 const beard = (n) => { const [c, a] = BEARDS[n % 3], dots = (r, f) => a.map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q + r}" fill="${f}"/>`).join(''); return `<svg viewBox="0 0 300 296" aria-label="A big silly beard" role="img">${dots(5, '#1d2140')}${dots(0, c)}${a.filter((o) => o[2] !== 36 && o[2] !== 34).map(([x, y, q]) => `<path d="M${x - q * .4} ${y + q * .3}q${q * .4} ${q * .4} ${q * .8} 0" fill="none" stroke="#1d2140" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>`; };
-const FOOD = ['What do you order when you can\'t decide?', 'What\'s the worst thing you ever ordered?', 'What food did you hate as a kid and love now?', 'What place that closed do you still miss?', 'What\'s the one dish you make that people ask for?', 'What would you eat every day if nobody judged you?', 'Who here would send food back?', 'What\'s the best meal you\'ve had this year?', 'What do you always steal off somebody else\'s plate?', 'Best breakfast around here. Fight about it.', 'What\'s a weird food combination you\'ll defend?'];
 const STARTS = ['I always', 'I secretly', 'I still can\'t', 'As a kid, I', 'I pretend to', 'I\'m scared of'];
 export function table({ code, name, start, resume, pretend }) {
   const me = myId(); let T, rk = '', V = null, P = null, pick = {}, wantLeave = false; netEl = 'on';

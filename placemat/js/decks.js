@@ -256,115 +256,135 @@ What did {n} do on the best birthday ever?
 What would {n} teach if they had to teach a class tomorrow?`);
 
 // You Two: each one finishes "Have you ever...". After > is what the matched people get asked.
-export const EVER = L(`been in a parade
-been stuck in an elevator
-met somebody famous
-won a contest
-broken a bone doing something dumb
-been on TV
-milked a cow
-fallen asleep at a movie theater
-fallen through ice, or into a lake by accident
-eaten a bug
-gone to the wrong wedding, party or classroom
-been chased by an animal
-driven a tractor
-lived in another country
-ridden a horse
-been locked out in socks or pajamas
-sung karaoke in front of strangers
-found money on the ground and still remember it
-been in a play
-tried a do-it-yourself haircut
-gotten lost in the woods
-slept in a car
-worked in a restaurant
-had a pet that wasn't a cat or dog
-eaten breakfast for dinner this week
-texted the wrong person
-caught a fish
-jumped off something high into water
-seen a shooting star
-kept a houseplant alive for five years
-been up in a hot air balloon or a helicopter
-worn two different shoes by mistake
-finished a thousand-piece puzzle
-built a treehouse or a serious blanket fort
-cried at a commercial
-laughed a drink right out the nose
-learned an instrument and then quit
-pulled an all-nighter
-seen a bear in real life
-met a neighbor by breaking or losing something
-gone swimming in the ocean at night
-had a nickname that stuck
-read the same book three times
-walked into a glass door
-been to a drive-in movie
-eaten pizza for breakfast this month
-written a letter by hand this year
-pretended to recognize somebody
-been to more than five states
-taken a train overnight
-ordered something online by mistake
-won something at a fair
-been to a family reunion with matching shirts
-had a lemonade stand
-gotten a splinter this year
-danced in a kitchen this week
-grown a vegetable and eaten it
-had a teacher you still think about
-ridden a motorcycle, scooter or snowmobile
-been chased by a goose
-been picked from the crowd to go onstage
-climbed through a window after getting locked out
-met someone famous without recognizing them
-gotten the same gift twice in one day
-gotten a couch stuck in a doorway
-given a cat a bath
-found a stranger's note in a book
-been mistaken for a store clerk
-tipped over in a canoe or kayak
-lost part of a picnic to a wild animal
-gone home in the wrong coat
-started a blender with the lid off
-put on a show for the neighbors
-used a trash bag as a raincoat
-helped get a bird out of a building
-slept in a leaky tent
-hidden a treat too well to find it again
-helped a turtle cross a road
-gotten into the wrong car by mistake
-been in a store when the power went out
-chatted with a stranger who called the wrong number
-played an animal onstage
-shared an umbrella with a stranger
-had a cat bring a live animal indoors
-slept through a stop on a bus or train
-pulled a doorknob off by accident
-stayed hidden after hide-and-seek ended
-chased a runaway shopping cart
-won a prize in a costume contest
-tried to dig a hole through the Earth
-run into someone from home in another state
-glued a project to the table by mistake
-won a prize by guessing a number
-gotten a ball off a roof
-mooed at cows from a car
-mixed up salt and sugar while cooking
-matched outfits with a friend by accident
-been mistaken for a relative on the phone
-helped push a car out of the snow
-called a radio station to ask for a song
-dug through the trash to get something back
-taken a drain apart to get something back
-had a bird land on them
-made up a voice for someone else's pet
-gotten ready for school or work on a day off
-sung the wrong words to a song for years
-won a stuffed animal from a claw machine
-given a snowman a name
-made popcorn that pushed the lid off the pot`).map((t) => ({ t }));
+export const EVER = L(`been in a parade>What were you, a marcher or a float?
+been stuck in an elevator>Who were you stuck with?
+met somebody famous>What did you say to them?
+won a contest>What did you win?
+broken a bone doing something dumb>How dumb, exactly?
+been on TV>What were you doing when the camera found you?
+milked a cow>How did the cow feel about it?
+fallen asleep at a movie theater>What movie was it?
+fallen through ice, or into a lake by accident>What did you grab first?
+eaten a bug>On purpose?
+gone to the wrong wedding, party or classroom>How long did you stay?
+been chased by an animal>What animal, and who won?
+driven a tractor>Did anything get flattened?
+lived in another country>What do you still miss from there?
+ridden a horse>Who was in charge, you or the horse?
+been locked out in socks or pajamas>Who saw you?
+sung karaoke in front of strangers>What's your song?
+found money on the ground and still remember it>What did you spend it on?
+been in a play>What was your part?
+tried a do-it-yourself haircut>How many days until it looked okay?
+gotten lost in the woods>How did you get out?
+slept in a car>Where was it parked?
+worked in a restaurant>What's the worst table you ever had?
+had a pet that wasn't a cat or dog>What was its name?
+eaten breakfast for dinner this week>What did you make?
+texted the wrong person>What did it say?
+caught a fish>How big was it really?
+jumped off something high into water>Did somebody dare you?
+seen a shooting star>Did you make a wish?
+kept a houseplant alive for five years>What's your secret?
+been up in a hot air balloon or a helicopter>What did you look for from up there?
+worn two different shoes by mistake>Who noticed first?
+finished a thousand-piece puzzle>Were there any pieces missing?
+built a treehouse or a serious blanket fort>What held the roof up?
+cried at a commercial>Which one? Be honest.
+laughed a drink right out the nose>What drink? It matters.
+learned an instrument and then quit>What could you still play?
+pulled an all-nighter>What were you up to?
+seen a bear in real life>How far away was it?
+met a neighbor by breaking or losing something>What was it?
+gone swimming in the ocean at night>Whose idea was it?
+had a nickname that stuck>What is it, and who started it?
+read the same book three times>Which book?
+walked into a glass door>Did anybody see?
+been to a drive-in movie>What was in the trunk?
+eaten pizza for breakfast this month>Hot or cold?
+written a letter by hand this year>Who got it?
+pretended to recognize somebody>How long did you keep it up?
+been to more than five states>Which one surprised you?
+taken a train overnight>Where were you headed?
+ordered something online by mistake>What showed up?
+won something at a fair>Do you still have it?
+been to a family reunion with matching shirts>What did the shirt say?
+had a lemonade stand>How much money did you make?
+danced in a kitchen this week>What was playing?
+grown a vegetable and eaten it>Was it worth the trouble?
+had a teacher you still think about>What did they teach you?
+ridden a motorcycle, scooter or snowmobile>Did anybody fall off?
+been chased by a goose>Who won, you or the goose?
+been picked from the crowd to go onstage>What was your big job onstage?
+climbed through a window after getting locked out>Which half of you went through first?
+met someone famous without recognizing them>What finally tipped you off?
+gotten the same gift twice in one day>What did you suddenly have two of?
+gotten a couch stuck in a doorway>What finally got it moving?
+given a cat a bath>Who came out wetter?
+found a stranger's note in a book>What did it say?
+been mistaken for a store clerk>Did you help them anyway?
+tipped over in a canoe or kayak>What hit the water first?
+lost part of a picnic to a wild animal>What did the thief make off with?
+gone home in the wrong coat>What gave it away?
+started a blender with the lid off>Where did the biggest splat land?
+put on a show for the neighbors>What was the big finale?
+used a trash bag as a raincoat>How did you make room for your arms?
+helped get a bird out of a building>Which exit did the bird finally pick?
+slept in a leaky tent>What was directly under the drip?
+hidden a treat too well to find it again>Which treat is still in hiding?
+helped a turtle cross a road>Was the turtle in any kind of hurry?
+gotten into the wrong car by mistake>What clearly wasn't yours?
+been in a store when the power went out>What did you do first?
+chatted with a stranger who called the wrong number>What got you talking?
+played an animal onstage>What noise did your animal make?
+shared an umbrella with a stranger>Who got wetter?
+had a cat bring a live animal indoors>Where did the guest try to hide?
+slept through a stop on a bus or train>What did you see when you woke up?
+pulled a doorknob off by accident>How did you open the door after that?
+stayed hidden after hide-and-seek ended>What was your unbeatable hiding spot?
+chased a runaway shopping cart>Where was the cart headed?
+won a prize in a costume contest>What was the costume?
+tried to dig a hole through the Earth>Where did you think you'd come out?
+run into someone from home in another state>Where on earth were you?
+glued a project to the table by mistake>What did you use to pry it loose?
+won a prize by guessing a number>How did you pick your number?
+gotten a ball off a roof>What did you try first?
+mooed at cows from a car>How many cows looked up?
+mixed up salt and sugar while cooking>What dish got the surprise?
+matched outfits with a friend by accident>What were you both wearing?
+been mistaken for a relative on the phone>Who did they think you were?
+helped push a car out of the snow>What happened to your feet when it moved?
+called a radio station to ask for a song>Which song did the whole town need to hear?
+dug through the trash to get something back>What treasure were you digging for?
+taken a drain apart to get something back>What was worth taking a drain apart for?
+had a bird land on them>How long did you stand still?
+made up a voice for someone else's pet>What does the pet sound like?
+gotten ready for school or work on a day off>How far did you get before you realized?
+sung the wrong words to a song for years>What were you singing instead?
+won a stuffed animal from a claw machine>What did the claw finally grab?
+given a snowman a name>What was his name?
+made popcorn that pushed the lid off the pot>Where did the farthest piece land?
+made up a secret code with a friend>How would you say hello in it?
+been showered with snow from a tree>How far down your back did it get?
+played for both teams in one game>Who won?
+mailed a letter to someone famous>Did they write back?
+had a tray of cookies bake into one giant cookie>How did you divide it up?
+gone back for a forgotten stuffed animal>Where was it waiting?
+had to catch a chicken>How did you outsmart the chicken?
+caught something thrown from a stage>What flew into your hands?
+taken the long way home to finish a song>Which song deserved the extra miles?
+made a bird call that got an answer>Can you do it right now?
+asked for directions without using words>How did you act it out?
+taught a pet a trick>What does it take to make them do it?
+fooled a grown-up with a card trick>Do you remember how it works?
+left a message in the snow on a car>What did you write?
+gotten a fishing line stuck in a tree>Is it still up there?
+been in a dance contest>What was your best move?
+seen a dog open a door on its own>How did the dog do it?
+been caught outside in a hailstorm>Where did you hide?
+landed in a creek trying to jump across>How close did you get?
+helped pull off an April Fools' joke>What was your job?
+found something missing for over a year>Where had it been hiding?`).map((x) => { const [t, ask] = x.split('>'); return { t, ask }; });
 export const EVER_LOCAL = L(`eaten at Vermont Pub & Brewery before it closed>What should go in there now?
 been to Kountry Kart Deli after midnight>What did you order?
 sat at the Venetian Soda Lounge before it closed>What place did you not visit enough before it was gone?
@@ -442,3 +462,7 @@ G|How many pounds did Chris Kent's record watermelon weigh in 2013?|350.5|How wo
 G|In 1993, how many seconds did a record-setting pair take to make a bed, pillowcase and all?|14|Which chore would you turn into a race?
 G|How many stitches hold the cover of a regulation baseball together?|108|What have you made or fixed with your own hands?
 G|How many centimeters wide was the gap Truffles the guinea pig jumped across in April 2012?|48|Do you jump over puddles or right into them?`.split('\n').map((x) => { const [at, q, a, ask] = x.split('|'); return { at, q, a: +a, ask }; });
+
+export const FOOD = ['What do you order when you can\'t decide?', 'What\'s the worst thing you ever ordered?', 'What food did you hate as a kid and love now?', 'What place that closed do you still miss?', 'What\'s the one dish you make that people ask for?', 'What would you eat every day if nobody judged you?', 'Who here would send food back?', 'What\'s the best meal you\'ve had this year?', 'What do you always steal off somebody else\'s plate?', 'Best breakfast around here. Fight about it.', 'What\'s a weird food combination you\'ll defend?'];
+// What the spinner asks you. Everybody can answer these, including kids and people who just met.
+export const SPIN = [...FOOD.filter((x) => x.endsWith('?') && !x.startsWith('Who here')), ...NUMS.map((x) => x.ask)];
