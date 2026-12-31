@@ -1,6 +1,6 @@
 // Three pretend friends for the practice table, so one person can see how a game goes.
 import { join, viewFor } from './logic.js';
-import { DOODLE } from './decks.js';
+import { DOODLE, WORDS } from './decks.js';
 const any = (a) => a[Math.floor(Math.random() * a.length)];
 const ring = (x, y, r, n = 18) => Array.from({ length: n + 1 }, (_, i) => [x + r * Math.cos(i / n * 6.283), y + r * Math.sin(i / n * 6.283)]).flat();
 const S = (c, w, p) => ({ c, w, p });
@@ -26,10 +26,10 @@ export function makePals(room, submit) {
     ids, stop: () => ts.forEach(clearTimeout),
     think() {
       ts.forEach(clearTimeout); ts = [];
-      if (!['mine', 'order', 'tap', 'guess', 'pick', 'make', 'write', 'vote', 'answer'].includes(room.phase)) return;
+      if (!['clues', 'mine', 'order', 'tap', 'guess', 'pick', 'make', 'write', 'vote', 'answer'].includes(room.phase)) return;
       ids.forEach((id, i) => ts.push(setTimeout(() => {
         const v = viewFor(room, id); if (v.done || !v.playing) return;
-        submit(id, v.phase === 'mine' ? any(MINE) : v.phase === 'order' ? order(v, id) : v.phase === 'tap' ? v.taps.map(() => +(Math.random() < .4)) : v.phase === 'guess' ? [...(v.mine ? [id] : []), ...room.g.ps.filter((x) => x !== id).sort(() => Math.random() - .5)].slice(0, v.count) : v.phase === 'pick' ? { q: 0, v: any(LIE) } : v.phase === 'make' ? (v.draw ? any(ART) : v.from ? any(DOODLE) : any(DOODLE))
+        submit(id, v.phase === 'clues' ? (WORDS.find((w) => w.w === v.word)?.c || ['thing']).slice().sort(() => Math.random() - .6).slice(0, v.each) : v.phase === 'mine' ? any(MINE) : v.phase === 'order' ? order(v, id) : v.phase === 'tap' ? v.taps.map(() => +(Math.random() < .4)) : v.phase === 'guess' ? [...(v.mine ? [id] : []), ...room.g.ps.filter((x) => x !== id).sort(() => Math.random() - .5)].slice(0, v.count) : v.phase === 'pick' ? { q: 0, v: any(LIE) } : v.phase === 'make' ? (v.draw ? any(ART) : v.from ? any(DOODLE) : any(DOODLE))
           : v.phase === 'write' ? any(v.kind === 'fib' ? LIE : LAUGH)
             : v.phase === 'vote' ? (v.kind === 'likely' ? any(room.g.ps) : any(v.opts.map((o, k) => (o.mine ? -1 : k)).filter((k) => k >= 0)))
               : { side: any(['a', 'b']), guess: Math.floor(Math.random() * 5) });

@@ -264,7 +264,6 @@ broken a bone doing something dumb>How dumb, exactly?
 been on TV>What were you doing when the camera found you?
 milked a cow>How did the cow feel about it?
 fallen asleep at a movie theater>What movie was it?
-fallen through ice, or into a lake by accident>What did you grab first?
 eaten a bug>On purpose?
 gone to the wrong wedding, party or classroom>How long did you stay?
 been chased by an animal>What animal, and who won?
@@ -277,10 +276,10 @@ found money on the ground and still remember it>What did you spend it on?
 been in a play>What was your part?
 tried a do-it-yourself haircut>How many days until it looked okay?
 gotten lost in the woods>How did you get out?
-slept in a car>Where was it parked?
+slept right through a road trip>Where were you when you woke up?
 worked in a restaurant>What's the worst table you ever had?
 had a pet that wasn't a cat or dog>What was its name?
-eaten breakfast for dinner this week>What did you make?
+eaten breakfast for dinner>What did you make?
 texted the wrong person>What did it say?
 caught a fish>How big was it really?
 jumped off something high into water>Did somebody dare you?
@@ -301,8 +300,8 @@ had a nickname that stuck>What is it, and who started it?
 read the same book three times>Which book?
 walked into a glass door>Did anybody see?
 been to a drive-in movie>What was in the trunk?
-eaten pizza for breakfast this month>Hot or cold?
-written a letter by hand this year>Who got it?
+eaten pizza for breakfast>Hot or cold?
+written a love letter by hand>Who got it?
 pretended to recognize somebody>How long did you keep it up?
 been to more than five states>Which one surprised you?
 taken a train overnight>Where were you headed?
@@ -310,7 +309,7 @@ ordered something online by mistake>What showed up?
 won something at a fair>Do you still have it?
 been to a family reunion with matching shirts>What did the shirt say?
 had a lemonade stand>How much money did you make?
-danced in a kitchen this week>What was playing?
+danced in a kitchen>What was playing?
 grown a vegetable and eaten it>Was it worth the trouble?
 had a teacher you still think about>What did they teach you?
 ridden a motorcycle, scooter or snowmobile>Did anybody fall off?
@@ -357,7 +356,7 @@ helped push a car out of the snow>What happened to your feet when it moved?
 called a radio station to ask for a song>Which song did the whole town need to hear?
 dug through the trash to get something back>What treasure were you digging for?
 taken a drain apart to get something back>What was worth taking a drain apart for?
-had a bird land on them>How long did you stand still?
+been landed on by a bird>How long did you stand still?
 made up a voice for someone else's pet>What does the pet sound like?
 gotten ready for school or work on a day off>How far did you get before you realized?
 sung the wrong words to a song for years>What were you singing instead?
@@ -408,7 +407,7 @@ gone into Lake Champlain fully dressed>On purpose?
 gone looking for a moose in Vermont>Did the moose show up?
 run into an old friend on Church Street>Who was it?
 ridden the bike ferry on the Colchester Causeway>What's your favorite ride around here?
-raced to the waterfront to see the sunset>Did you make it?`).map((x) => { const [t, ask] = x.split('>'); return { t, ask }; });
+raced to the waterfront to see the sunset>Did you make it?`).map((x) => { const [t, ask] = x.split('>'); return { t, ask, loc: 1 }; });
 
 // In Sync: pairs with a few good links, so somebody matches early.
 export const SEEDS = L(`cow/breakfast|snow/vacation|grandma/kitchen|night/animal|summer/dessert|kid/morning|water/scary|wheels/winter|birthday/fire|sky/kid|farm/clothes|dog/bath|beach/lunch|music/car|tree/breakfast|cold/drink|school/lunch|cat/nighttime|rain/feet|movie/snack|wedding/food|old/toy|yellow/fruit|fast/animal|sleep/outside|holiday/bird|hot/sand|nose/red|round/sports|sticky/kid|loud/baby|green/vegetable|tall/animal|pirate/bird|cheese/round|mountain/fun|bread/toast|doctor/scary|garden/orange|ocean/big`).map((x) => x.split('/'));
@@ -466,3 +465,171 @@ G|How many centimeters wide was the gap Truffles the guinea pig jumped across in
 export const FOOD = ['What do you order when you can\'t decide?', 'What\'s the worst thing you ever ordered?', 'What food did you hate as a kid and love now?', 'What place that closed do you still miss?', 'What\'s the one dish you make that people ask for?', 'What would you eat every day if nobody judged you?', 'Who here would send food back?', 'What\'s the best meal you\'ve had this year?', 'What do you always steal off somebody else\'s plate?', 'Best breakfast around here. Fight about it.', 'What\'s a weird food combination you\'ll defend?'];
 // What the spinner asks you. Everybody can answer these, including kids and people who just met.
 export const SPIN = [...FOOD.filter((x) => x.endsWith('?') && !x.startsWith('Who here')), ...NUMS.map((x) => x.ask)];
+
+// Read My Mind: prompt|one finger|two fingers
+export const MIND = `Pick a button for your pillow.|Five more minutes of the same dream|Flip to the cool side
+Pick a ride down a snowy hill.|A sofa with brakes|A bathtub with a steering wheel
+Where would you put a secret slide?|From bed to breakfast|From the library to the pool
+Who's on your side in a snowball fight?|A robot that never misses|A penguin that builds forts
+Pick a doorbell sound.|A duck asking "Who is it?"|A tiny round of applause
+Teach your dragon one trick.|Toast one marshmallow just right|Write your name in smoke
+The moon has the night off. What takes its place?|A glowing disco ball|A clock you can see from anywhere
+What guards the last cookie?|A goose with a whistle|A safe that asks riddles
+Pick a terrible hiding spot.|Inside a drum in a parade|Under a blanket that giggles
+Pick a bubble gum flavor.|The first bite of a warm brownie|The last sip of a strawberry shake
+Your shadow learns a trick.|It dances when you stand still|It points the way when you're lost
+Get six squirrels to a picnic before the dog wakes up.|One rocket sled|Six tiny skateboards
+Pick your alarm sound.|A rooster whispering your name|A marching band getting closer
+Pick one treasure from a pirate's chest.|A map that finds anything you lost|A key that opens one mystery door
+What's hidden in your backpack?|A tent that pops out|A tunnel straight home
+Add a sport to the Olympics.|Shopping cart figure skating|Underwater tag
+Where do you sit on a flying school bus?|Up front to steer through clouds|In back to drop candy by parachute
+You're in charge of rain today.|Make every drop play a note|Make it rain only on plants
+Add a room to your submarine.|A glass room for watching whales|A garage for a smaller submarine
+Who gets the spare seat on your bike?|A parrot that gives directions|A raccoon that packs snacks
+Your blanket can fly. Where to at midnight?|A sleeping volcano|A bakery with fresh donuts
+How do you cross the lake and stay dry?|Ride a giant rubber duck|Roll across in a bubble
+How should your mail arrive?|A tiny train through the wall|An owl that waits for a reply
+Pick a pet that fits in a teacup.|An elephant that sprays mist|A dinosaur that digs for treasure
+Pick your hallway music.|Spy music on the way in|Victory music on the way out
+You get one day off with no plans.|Out the door by eight|Still in pajamas at three
+Somebody hands you a microphone.|Give a speech|Hand it to the next person
+The last slice of pizza is just sitting there.|Take it|Ask everybody else first, slowly
+You find a twenty on the sidewalk.|Spend it today|Put it somewhere safe and forget
+You're early.|Go in anyway|Wait in the car
+Pick your seat at the movies.|Right in the middle|On the aisle, for a quick escape
+Something goes bump at night.|Go see what it was|Decide it was nothing
+There's a big red button. The sign says don't.|Push it|Watch somebody else push it
+Your suitcase, the night before a trip.|Packed since Tuesday|What suitcase?
+You're lost.|Ask somebody|Insist you know where you are`.split('\n').map((x) => x.split('|'));
+// Breaking News: what the first person says|for example|what the second person says|for example|the story
+export const FLASH = `A farm animal|pig|A vehicle|truck|The {1} passed the driving test. We'll leave the {2} in the tree for now.
+A dessert|pudding|A vehicle|bus|The new bridge is made of {1}. One {2} at a time, please.
+A sandwich filling|mustard|A place in town|museum|A trail of {1} leads to the {2}. Detectives brought bread.
+A bug|ant|A sport|diving|The {1} won gold in {2}. We're still looking for a medal small enough.
+A sea animal|octopus|A soup ingredient|noodles|A message from the {1}. Adding {2} does not make the ocean soup.
+A zoo animal|penguin|A kitchen tool|can opener|The zoo is closed. The {1} learned to use the {2}.
+A pet|hamster|A room in a house|bathroom|The {1} declared the {2} a separate country. Bring snacks to cross the border.
+One thing in a backpack|notebook|A number from two to ten|seven|Please claim the {1} at lost and found. It just hatched {2} more.
+A fruit|pear|A musical instrument|tuba|The {1} has been stuck in the {2} since Tuesday. We're starting to like the sound.
+A sea animal|seal|A pizza topping|pepperoni|The {1} will leave the pool on one condition. More {2}.
+A bug|beetle|A vehicle|limousine|The {1} needs the whole {2} for the parade. Every cousin is coming.
+A bird|crow|A dessert|brownies|The {1} built a nest out of {2}. Scientists are going back for seconds.
+A snack|popcorn|Something at the playground|swing|Stay off the {2} unless you want to turn into {1}.
+A sandwich filling|jelly|Something with a door|closet|The missing {1} sandwich just gave the secret knock from inside the {2}.
+Something you can ride|scooter|A farm animal|goat|This is your captain. Stay on the {1} until the {2} finishes parking it.
+A fruit|peach|A pet|puppy|We planted one {1} seed. Can anyone explain the {2} growing in the yard?
+Something that floats|raft|A bird|duck|The {1} is ready for takeoff. Could the {2} please explain flying one more time?
+An animal that jumps|frog|A piece of furniture|couch|The {1} just jumped over the {2}. Now it's the furniture's turn.
+A vegetable|carrot|A tool|hammer|The {1} won the dance contest with a move called the Flying {2}.
+Something in a bathroom|sink|A bird|owl|Stop asking the {1} for advice. It's just the {2} hiding behind it.
+An animal|rabbit|A dessert|ice cream|The {1} just reached the center of the Earth. It's mostly {2} down there.
+A machine|vacuum|An animal that swims|otter|The {1} now runs entirely on compliments. The {2} is in charge of saying nice things.
+A pet|cat|A word you say on a call|goodbye|The {1} answered the phone and said "{2}." Somehow we now have six more pets.`.split('\n').map((x) => x.split('|'));
+
+// One Clue: the word, then what pretend friends might write on the practice table
+export const WORDS = `Volcano>lava,eruption,mountain,Hawaii
+Pirate>parrot,treasure,ship,eyepatch
+Popcorn>movie,butter,kernel,pop
+Snowman>carrot,winter,melt,scarf
+Dentist>teeth,drill,cavity,floss
+Library>books,quiet,shelves,borrow
+Penguin>waddle,ice,tuxedo,bird
+Wedding>ring,cake,vows,bride
+Camping>tent,fire,woods,marshmallow
+Robot>metal,machine,future,beep
+Vampire>blood,bat,fangs,garlic
+Pancake>syrup,flip,breakfast,stack
+Astronaut>space,moon,helmet,NASA
+Lighthouse>beacon,coast,ships,tower
+Umbrella>rain,handle,wet,Poppins
+Kangaroo>pouch,hop,Australia,boxing
+Spider>web,legs,Charlotte,creepy
+Birthday>candles,cake,age,presents
+Elevator>up,buttons,floors,stuck
+Honey>bee,sweet,bear,hive
+Desert>sand,camel,cactus,dry
+Magician>rabbit,hat,wand,trick
+Barber>scissors,haircut,shave,chair
+Trophy>winner,gold,shelf,champion
+Ghost>boo,haunted,sheet,Casper
+Beach>sand,waves,towel,sunburn
+Bakery>bread,flour,early,smell
+Dragon>fire,wings,knight,scales
+Homework>school,dog,pencil,due
+Sailor>boat,Popeye,knots,sea
+Hospital>doctor,nurse,bed,gown
+Mosquito>itch,bite,buzz,summer
+Museum>art,dinosaur,quiet,ticket
+Zebra>stripes,Africa,horse,crossing
+Blizzard>snow,wind,Vermont,shovel
+Toast>butter,cheers,crispy,burnt
+Detective>clue,Sherlock,mystery,magnifying
+Parade>float,marching,candy,street
+Pickle>jar,sour,green,sandwich
+Submarine>underwater,yellow,sandwich,periscope
+Ladder>climb,rungs,roof,paint
+Circus>clown,tent,trapeze,popcorn
+Avocado>toast,green,pit,guacamole
+Bridge>troll,river,cross,London
+Owl>hoot,wise,night,Potter
+Shadow>dark,follow,sun,puppet
+Thermometer>fever,temperature,mercury,mouth
+Sandcastle>beach,bucket,tide,shovel
+Mermaid>tail,ocean,Ariel,shells
+Chimney>smoke,Santa,brick,sweep
+Passport>travel,stamp,photo,border
+Unicorn>horn,rainbow,magic,horse
+Quicksand>sink,stuck,slow,jungle
+Fossil>dinosaur,rock,old,bones
+Compass>north,direction,needle,lost
+Karaoke>sing,microphone,lyrics,brave
+Lemonade>stand,sour,yellow,summer
+Butterfly>caterpillar,wings,net,cocoon
+Mailbox>letter,flag,bills,stamp
+Rollercoaster>loop,scream,park,fast
+Tornado>Dorothy,spin,Kansas,siren
+Skeleton>bones,Halloween,closet,skull
+Lifeguard>pool,whistle,tower,rescue
+Campfire>smoke,stories,marshmallow,logs
+Squirrel>acorn,tail,tree,nuts
+Trampoline>jump,bounce,backyard,springs
+Alarm>clock,wake,fire,loud
+Igloo>ice,blocks,cold,dome
+Bubble>gum,soap,pop,float
+Goat>beard,cheese,farm,billy
+Jungle>Tarzan,vines,monkey,gym
+Moose>antlers,Canada,big,Maine
+Orchestra>violin,conductor,music,pit
+Puzzle>pieces,jigsaw,edges,solve
+Sunburn>red,lotion,beach,peel
+Tractor>farm,green,plow,slow
+Tunnel>dark,train,dig,light
+Waffle>syrup,iron,Belgian,squares
+Wizard>wand,Oz,beard,spell
+Skunk>smell,stripe,spray,Pepe
+Cowboy>hat,horse,boots,lasso
+Garlic>vampire,breath,clove,bread
+Giraffe>neck,tall,spots,leaves
+Hammock>swing,nap,trees,lazy
+Jellyfish>sting,ocean,float,clear
+Kite>wind,string,Franklin,sky
+Llama>spit,wool,Peru,drama
+Mirror>reflection,wall,vanity,seven
+Octopus>eight,tentacles,ink,garden
+Onion>cry,layers,rings,Shrek
+Peacock>feathers,proud,blue,NBC
+Raccoon>mask,trash,bandit,night
+Referee>whistle,stripes,foul,penalty
+Rocket>launch,space,countdown,fuel
+Scarecrow>Oz,field,straw,brain
+Sloth>slow,tree,lazy,hang
+Snorkel>mask,breathe,reef,swim
+Treasure>chest,map,gold,X
+Turtle>shell,slow,ninja,race
+Bagpipes>Scotland,kilt,loud,plaid
+Creemee>maple,Vermont,cone,swirl
+Fireworks>July,boom,sky,sparkler
+Leftovers>fridge,Thanksgiving,microwave,container
+Traffic>cars,jam,light,honk
+Haircut>barber,short,bangs,Samson`.split('\n').map((x) => { const [w, c] = x.split('>'); return { w, c: c.split(',') }; });

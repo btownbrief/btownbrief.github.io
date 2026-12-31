@@ -50,10 +50,10 @@ function person(id, redraw) {
 
 let timer = null, going = false;
 function send(s, then) { // the person is already chosen; this is just the show
-  going = true; const el = $('#ar'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, from = arrow, ms = calm ? 300 : 3400;
-  arrow = S.turnTo(arrow, S.landing(T.seats, s), calm ? 0 : 5);
+  going = true; const el = $('#ar'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, from = arrow, ms = calm ? 300 : 2100;
+  arrow = S.turnTo(arrow, S.landing(T.seats, s), calm ? 0 : 4);
   el.style.transform = `rotate(${arrow}deg)`; el.animate?.([{ transform: `rotate(${from}deg)` }, { transform: `rotate(${arrow}deg)` }], { duration: ms, easing: 'cubic-bezier(.12,.62,.12,1)' });
-  buzz(calm ? 30 : [15, 90, 15, 120, 15, 170, 15, 240, 15, 330]);
+  buzz(calm ? 30 : [15, 70, 15, 90, 15, 130, 15, 190, 15, 260]);
   timer = setTimeout(() => { going = false; arrow = S.norm(arrow); buzz([60, 50, 160]); T.st = S.noted(T.seats, T.st, s); save(); then(s); }, ms + 80);
 }
 const tidy = () => { clearTimeout(timer); going = false; };
@@ -61,7 +61,7 @@ const tidy = () => { clearTimeout(timer); going = false; };
 function setup(g, a, next) {
   const show = () => {
     const n = T.seats.length;
-    screen(g, `<h2>${n ? 'Tap where everybody\'s sitting' : 'Put the phone in the middle. Tap where you\'re sitting.'}</h2><p class="lead">${n < 2 ? 'One dot for each person.' : 'Tap a dot to add a name. Drag it to move it.'}</p>${mapHtml(null)}<div class="mid"></div><button class="btn y" data-do="done" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Add at least two' : `That's all ${n} of us`}</button><button class="btn o" data-do="more" ${n >= MAX ? 'disabled' : ''}>Add a person</button>${n > 2 ? '<button class="link" data-do="clear">Clear the table</button>' : ''}`);
+    screen(g, `<h2>${n ? 'Tap where everybody\'s sitting' : 'Put the phone in the middle. Tap where you\'re sitting.'}</h2><p class="lead">${n < 2 ? 'One dot for each person.' : 'Tap a dot to add a name. Drag it to move it.'}</p>${mapHtml(null)}<div class="mid"></div><button class="btn y" data-do="done" ${n < 2 ? 'disabled' : ''}>${n < 2 ? (n ? 'Add one more' : 'Add at least two') : `That's all ${n} of us`}</button><button class="btn o" data-do="more" ${n >= MAX ? 'disabled' : ''}>Add a person</button>${n > 2 ? '<button class="link" data-do="clear">Clear the table</button>' : ''}`);
     on({ ...a, done: next, more: () => { add(S.roomiest(T.seats)); show(); }, clear: () => { T = { seats: [], st: {}, how: T.how }; arrow = 0; save(); show(); } });
     wire(show, true);
   };
@@ -88,17 +88,74 @@ export const seatNamed = (n) => T.seats.find((s) => s.n && s.n.toLowerCase() ===
 /* ---------- Spin the Table ---------- */
 const HOW = [['any', 'Anybody'], ['turns', 'No repeats'], ['next', 'Go around']];
 export function spin() {
-  const g = byId('spin'), a = { quit: () => { location.hash = ''; }, how: () => how(g) }; onLeave(tidy); let who = null, q = '';
-  const show = () => {
-    const s = who && by(who); if (!s) who = null;
-    screen(g, `<h2 class="${s ? 'pop' : ''}">${s ? `${esc(label(s))}!` : 'Tap the middle to spin'}</h2>${mapHtml('Spin', s ? [s.id] : [])}${s ? `<p class="paper lead pop"><span>${esc(q)}</span></p><div class="two"><button class="btn w" data-do="swap">Different question</button><button class="btn w" data-do="point">Give a point</button></div>` : '<p class="lead ctr">It points at a real person. Everybody has the same chance.</p>'}<div class="mid"></div><div class="seg" role="group" aria-label="Who can it land on?">${HOW.map(([k, t]) => `<button data-do="mode" data-v="${k}" aria-pressed="${T.how === k}">${t}</button>`).join('')}</div><button class="link" data-do="edit">Add or move people</button><p class="hint ctr">Phone got moved? Drag the map until the dots line up.</p>`);
-    on({ ...a, spin: go, swap: () => { q = ask(); show(); }, point: () => { s.s = (s.s || 0) + 1; save(); buzz(40); show(); }, mode: (k) => { if (going) return; T.how = k; T.st = { last: T.st.last, lastA: T.st.lastA }; save(); show(); }, edit: () => { if (!going) { who = null; setup(g, a, show); } } });
-    wire(show, false);
+  const g = byId('spin'), a = { quit: () => { location.hash = ''; }, how: () => how(g) }; onLeave(tidy);
+  const foot = '<button class="link" data-do="edit">Add or move people</button><button class="link" data-do="menu">Play it another way</button><p class="hint ctr">Phone got moved? Drag the map until the dots line up.</p>';
+  const menu = () => {
+    screen(g, `<h2>What are we spinning for?</h2><div class="stack"><button class="opt truth" data-do="kind" data-v="mind">Read My Mind<small>Somebody secretly picks one of two things. Can the rest of you tell which?</small></button><button class="opt" data-do="kind" data-v="ask">Answer Me This<small>A question for whoever it lands on. Good for getting to know people.</small></button><button class="opt" data-do="kind" data-v="flash">Breaking News<small>Two people each say a word. Then somebody reads the news.</small></button></div><div class="mid"></div><button class="link" data-do="edit">Add or move people</button>`);
+    on({ ...a, kind: (k) => ({ mind, ask, flash })[k](), edit: () => setup(g, a, menu) });
   };
-  const ask = () => draw('spin-q', D.SPIN);
-  const go = () => {
-    if (going || T.seats.length < 2) return; who = null; show(); $('#tm').style.pointerEvents = 'none';
-    send(S.choose(T.seats, T.how, T.st), (s) => { who = s.id; q = ask(); show(); });
+  // A round with the map on screen: spin for some people, then hand over to the card.
+  const wheel = (top, line, count, then, again) => {
+    const got = [];
+    const show = (busy) => {
+      screen(g, `<p class="lead">${top}</p><h2>${busy ? 'Round and round…' : 'Tap the middle to spin'}</h2>${mapHtml('Spin', got.map((s) => s.id))}<p class="lead ctr">${line}</p><div class="mid"></div>${busy ? '' : foot}`);
+      on({ ...a, spin: go, edit: () => setup(g, a, again), menu }); if (busy) $('#tm').style.pointerEvents = 'none'; else wire(() => show(false), false);
+    };
+    const go = () => {
+      if (going || T.seats.length < 2) return; show(true);
+      const next = () => send(S.choose(T.seats, got.length ? 'any' : 'turns', T.st, Math.random, got.map((s) => s.id)), (s) => { got.push(s); show(true); timer = setTimeout(got.length < count ? next : () => then(...got), 650); }); next();
+    };
+    show(false);
   };
-  if (T.seats.length < 2) setup(g, a, show); else show();
+
+  const mind = () => {
+    let n = 0, hits = 0; const N = Math.max(6, Math.min(10, T.seats.length));
+    const round = () => wheel(`${n + 1} of ${N}${n ? `. You've read ${hits} right` : ''}`, 'Whose mind are we reading?', 1, card, round);
+    const card = (s) => {
+      const [q, x, y] = draw('mind', D.MIND, (z) => z[0]), w = esc(label(s));
+      screen(g, `<h2 class="pop">${w}, pick one. Don't say it!</h2><p class="say">${esc(q)}</p><div class="stack"><div class="opt pick1"><b>1</b>${esc(x)}</div><div class="opt pick1"><b>2</b>${esc(y)}</div></div><p class="lead">Everybody else, guess what ${w} picked. <b>On three, all of you hold up one finger or two.</b></p><div class="mid"></div><div class="two"><button class="btn y" data-do="yes">Most of us got it</button><button class="btn w" data-do="no">Most of us missed</button></div><div class="two"><button class="link" data-do="swap">Different one</button><button class="link" data-do="pass">Pass, spin again</button></div>`);
+      on({ ...a, yes: () => { hits++; done(); }, no: done, swap: () => card(s), pass: round });
+    };
+    const done = () => { buzz(40); if (++n < N) round(); else end(); };
+    const end = () => {
+      screen(g, `<div class="mid ctr"><p class="lead">You read</p><p class="count pop">${hits}</p><h2>out of ${N} minds. ${hits === N ? 'That\'s a little scary.' : hits > N * .6 ? 'You people know each other.' : hits > N * .3 ? 'About as good as a coin.' : 'Wonderfully mysterious, all of you.'}</h2></div><button class="btn y" data-do="again">Go again</button><button class="btn o" data-do="menu">Play it another way</button>`);
+      on({ ...a, again: mind, menu });
+    };
+    round();
+  };
+
+  const flash = () => {
+    const round = () => wheel('Breaking News', 'It picks two people.', 2, card, round);
+    const card = (p1, p2) => {
+      const [c1, e1, c2, e2, story] = draw('flash', D.FLASH, (z) => z[4]), n1 = esc(label(p1)), n2 = esc(label(p2));
+      const show = (help) => {
+        screen(g, `<h2 class="pop">Say these out loud</h2><div class="stack"><div class="opt"><small>${n1}</small>${esc(c1)}${help ? `<small>Like: ${esc(e1)}</small>` : ''}</div><div class="opt"><small>${n2}</small>${esc(c2)}${help ? `<small>Like: ${esc(e2)}</small>` : ''}</div></div><p class="lead">Remember both words. You'll need them for the news.</p><div class="mid"></div><button class="btn y" data-do="read">Read the news</button>${help ? '' : '<button class="link" data-do="help">Need ideas?</button>'}`);
+        on({ ...a, help: () => show(true), read });
+      };
+      const read = () => {
+        const fill = (t) => esc(t).replace('{1}', `<mark>${n1}'s word</mark>`).replace('{2}', `<mark>${n2}'s word</mark>`);
+        screen(g, `<p class="lead">Read it in your best news voice. Put the words in.</p><div class="paper flash pop"><b>Breaking News</b><p>${fill(story)}</p></div><p class="lead">${n1} said ${esc(c1.toLowerCase())}. ${n2} said ${esc(c2.toLowerCase())}.</p><div class="mid"></div><button class="btn y" data-do="go">Next story</button><button class="link" data-do="menu">Play it another way</button>`);
+        on({ ...a, go: round, menu });
+      };
+      show(false);
+    };
+    round();
+  };
+
+  const ask = () => {
+    let who = null, q = '';
+    const next = () => draw('spin-q', D.SPIN);
+    const show = (busy) => {
+      const s = who && by(who); if (!s) who = null;
+      screen(g, `<h2 class="${s ? 'pop' : ''}">${busy ? 'Round and round…' : s ? `${esc(label(s))}!` : 'Tap the middle to spin'}</h2>${mapHtml('Spin', s ? [s.id] : [])}${s ? `<p class="paper lead pop"><span>${esc(q)}</span></p><div class="two"><button class="btn w" data-do="swap">Different question</button><button class="btn w" data-do="point">Give a point</button></div>` : '<p class="lead ctr">It points at a real person. Everybody has the same chance.</p>'}<div class="mid"></div><div class="seg" role="group" aria-label="Who can it land on?">${HOW.map(([k, t]) => `<button data-do="mode" data-v="${k}" aria-pressed="${T.how === k}">${t}</button>`).join('')}</div>${foot}`);
+      on({ ...a, spin: go, menu: () => { if (!going) menu(); }, swap: () => { q = next(); show(); }, point: () => { s.s = (s.s || 0) + 1; save(); buzz(40); show(); }, mode: (k) => { if (going) return; T.how = k; save(); show(); }, edit: () => { if (!going) { who = null; setup(g, a, () => show()); } } });
+      wire(() => show(), false);
+    };
+    const go = () => {
+      if (going || T.seats.length < 2) return; who = null; show(true); $('#tm').style.pointerEvents = 'none';
+      send(S.choose(T.seats, T.how, T.st), (s) => { who = s.id; q = next(); show(); });
+    };
+    show();
+  };
+  if (T.seats.length < 2) setup(g, a, menu); else menu();
 }

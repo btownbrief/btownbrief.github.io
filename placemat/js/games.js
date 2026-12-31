@@ -11,9 +11,9 @@ export const SOLO = [
   { id: 'sync', name: 'In Sync', bg: '#1f6fe0', line: 'Two words show up. On three, everybody says the one word that connects them. Did any two of you match?', meta: '2 or more people. Great with strangers',
     ic: ic(`${face(15, 42, 12, '#ffc61a')}${face(49, 42, 12, '#ffd9b0')}<path d="M8 8h48v14H36l-4 6-4-6H8z" fill="#fff"/><path d="M17 15h30"/>`),
     how: ['The phone shows two words. Everybody thinks of one word that connects them.', 'On the count, all say it out loud at once.', 'If any two people match, you win. High five.', 'No match? Pick two of the words you just heard and connect those.'] },
-  { id: 'spin', name: 'Spin the Table', bg: '#cfe6ff', on: '#1d2140', line: 'Tap where everybody\'s sitting. The arrow spins and points right at one of you, with a question.', meta: '2 to 10 people, phone in the middle. Keeps score too',
+  { id: 'spin', name: 'Spin the Table', bg: '#cfe6ff', on: '#1d2140', line: 'Tap where everybody\'s sitting. The arrow points right at one of you. Then answer, get your mind read, or make the news.', meta: '2 to 10 people, phone in the middle. Keeps score too',
     ic: ic('<circle cx="32" cy="32" r="21" fill="#cfe6ff"/><path d="M32 13l8 14h-4.500v14h-7V27H24z" fill="#ffc61a"/><circle cx="32" cy="6" r="5" fill="#d92b34"/><circle cx="57" cy="38" r="5" fill="#138a4e"/><circle cx="12" cy="50" r="5" fill="#7a3fc4"/>'),
-    how: ['Put the phone in the middle of the table and tap where each person is sitting.', 'Tap the middle to spin. Everybody has the same chance, however you\'re squeezed in.', 'Whoever it points at answers the question, or gets stuck with whatever you decide.', 'Tap a dot to change a name or a score. If the phone gets moved, drag the map around until it lines up.'] },
+    how: ['Put the phone in the middle of the table and tap where each person is sitting.', 'Tap the middle to spin. Everybody has the same chance, however you\'re squeezed in.', 'Three ways to play: answer a question, have the table read your mind, or make up the news with somebody.', 'If the phone gets moved, drag the map around until it lines up. Tap a dot to change a name or a score.'] },
   { id: 'close', name: 'Close Enough', bg: '#138a4e', line: 'Nobody knows the answer. Everybody guesses anyway. Can the table pick whose number is closest?', meta: '2 to 10 people. Lots of it from around here',
     ic: ic('<path d="M18 14h28v6q8 4 8 12v18q0 8-8 8H18q-8 0-8-8V32q0-8 8-12z" fill="#fff"/><path d="M16 6h32v8H16z" fill="#1f6fe0"/><circle cx="21" cy="48" r="5" fill="#d92b34"/><circle cx="33" cy="49" r="5" fill="#ffc61a"/><circle cx="45" cy="47" r="5" fill="#ef4f8f"/><circle cx="27" cy="38" r="5" fill="#138a4e"/><circle cx="39" cy="37" r="5" fill="#f57a1f"/>'),
     how: ['The phone asks for a number nobody would know. Everybody shouts a guess.', 'Type the guesses in. Then the table picks whichever one it trusts most.', 'You score if you picked the closest. Five questions, one team.'] },
@@ -31,10 +31,13 @@ export const SOLO = [
     how: ['Somebody reads the news out loud. If people start talking, you\'re done. Put the phone down.', 'Went quiet? Tap "It went quiet" and guess what somebody at the table would say.', 'They tell you how wrong you are. That\'s where the good stories are.'] },
 ];
 export const MULTI = [
+  { id: 'clue', name: 'One Clue', bg: '#7a3fc4', line: 'One person guesses the word. Everybody else gives a one-word clue, but if two clues match, they both vanish.', meta: '3 to 10 phones, about 7 minutes. Great with anybody',
+    ic: ic('<path d="M8 10h34v18H24l-8 7v-7H8z" fill="#fff"/><path d="M22 36h34v16h-8v7l-8-7H22z" fill="#ffc61a"/><path d="M15 19h20"/><path d="M29 44h20M31 39l16 10" stroke="#d92b34"/>'),
+    how: ['Somebody volunteers to guess. Everybody else sees the secret word.', 'You each write a one-word clue. No talking!', 'If two people wrote the same clue, it vanishes. So don\'t be too obvious.', 'The guesser sees what\'s left and gets one guess, out loud.'] },
   { id: 'fries', name: 'Did Anybody Get Fries?', bg: '#f57a1f', on: '#1d2140', line: 'Order one of everything for the table, without talking. How hard can it be?', meta: '3 to 10 phones, about 5 minutes. Great with strangers',
     ic: ic('<path d="M22 30V10h7v20M30 30V6h7v24M38 30l3-19 6 1-3 20" fill="#ffc61a"/><path d="M14 28h36l-5 30H19z" fill="#d92b34"/>'),
     how: ['There\'s one dish for each person. The table needs one of everything.', 'Everyone orders in secret. No talking, no pointing, no eyebrows.', 'See who got what. Too many beans? Send it back and try again.', 'Each menu gets harder, with things you secretly won\'t eat. Feed the table in as few tries as you can.'] },
-  { id: 'pair', name: 'You Two', bg: '#d92b34', line: 'Never Have I Ever, but the phones find out what two of you have in common. Everybody guesses who.', meta: '4 to 10 phones, about 8 minutes. Great with strangers',
+  { id: 'pair', name: 'You Two', bg: '#d92b34', line: 'Never Have I Ever, but the phones find out what two of you have in common. Everybody guesses who.', meta: '4 to 10 phones, 6 to 11 minutes. Great with strangers',
     ic: ic(`${face(18, 34, 13, '#ffc61a')}${face(46, 34, 13, '#ffd9b0')}<path d="M18 16q14-14 28 0" stroke="#fff"/><path d="M40 11l6 5-7 3M24 11l-6 5 7 3" stroke="#fff"/>`),
     how: ['Everybody secretly taps yes or no on 16 quick questions.', 'The phones find something just two or three of you share. Guess who. Then phones go under your chins, and whoever it is grows a beard.', 'Halfway through, everybody writes one of their own. If you\'re ever the only yes, nobody finds out.'] },
   { id: 'doodle', name: 'Doodle Telephone', bg: '#ef4f8f', on: '#1d2140', line: 'Draw it, guess it, pass it on. Watch it fall apart.', meta: '3 to 10 phones, about 6 minutes',
@@ -56,7 +59,7 @@ export const MULTI = [
 // Cut from the menu on purpose: a few great games beat a pile of okay ones. The code still works.
 const pickFrom = (list, ids) => ids.map((id) => list.find((g) => g.id === id));
 export const ONE = pickFrom(SOLO, ['spin', 'close', 'sync', 'faker']);
-export const EVERY = pickFrom(MULTI, ['pair', 'fries', 'doodle']);
+export const EVERY = pickFrom(MULTI, ['pair', 'clue', 'doodle', 'fries']);
 export const byId = (id) => [...SOLO, ...MULTI].find((g) => g.id === id);
 
 export const ART = `<svg class="art" viewBox="0 0 620 210" fill="none" stroke="#1d2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Crayon drawing of a lake monster reaching for a plate of fries"><g filter="url(#wob)">

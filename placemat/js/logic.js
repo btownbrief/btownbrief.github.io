@@ -1,10 +1,10 @@
 // The rules for the everyone's-phones games. Pure: no screen, no network, no clock.
 // One phone (the host) holds the room and runs act(); everyone else gets viewFor().
-import { DOODLE, PEOPLE, LAUGHS, LIKELY, EVER, EVER_LOCAL, MENU, BACKTHEN, ANYTIME } from './decks.js';
+import { DOODLE, PEOPLE, LAUGHS, LIKELY, EVER, EVER_LOCAL, MENU, WORDS, BACKTHEN, ANYTIME } from './decks.js';
 
 export const MAX_PLAYERS = 10;
 export const PARTY = {
-  pair: { min: 4 }, fries: { min: 3, rounds: 3 },  doodle: { min: 3 }, fib: { min: 3 }, laugh: { min: 3, rounds: 4 }, likely: { min: 3, rounds: 7 }, split: { min: 2, rounds: 6 },
+  pair: { min: 4 }, clue: { min: 3 }, fries: { min: 3, rounds: 3 },  doodle: { min: 3 }, fib: { min: 3 }, laugh: { min: 3, rounds: 4 }, likely: { min: 3, rounds: 7 }, split: { min: 2, rounds: 6 },
 };
 const CRAYONS = 10;
 export const shuffle = (a, rnd = Math.random) => {
@@ -50,7 +50,7 @@ export function join(r, id, name) {
 export function leave(r, id) {
   if (id === r.host) return;
   if (r.g && r.g.ps.includes(id)) {
-    if (r.phase === 'lobby') r.g = null; else { r.gone = [...(r.gone || []), id]; settle(r); return; }
+    if (r.phase === 'lobby') r.g = null; else { r.gone = [...(r.gone || []), id]; if (r.kind === 'pair' && r.phase === 'guess' && r.g.items[r.g.round].who.includes(id)) { r.g.round--; nextRound(r); } if (r.kind === 'clue' && ['clues', 'say'].includes(r.phase) && (r.g.guesser === id || live(r).length < 2)) { r.g.round--; nextRound(r); } settle(r); return; } // half a match can't be guessed, so skip it
   }
   r.players = r.players.filter((p) => p.id !== id);
 }
@@ -78,6 +78,8 @@ export function start(r, kind, extra = {}, rnd = Math.random) {
     r.phase = 'make';
   } else if (kind === 'pair') { // everyone taps yes or no in secret; matches become the rounds
     g.items = []; g.crowd = []; g.act = 1; g.base = 0; g.rounds = 1; dealTaps(r, rnd);
+  } else if (kind === 'clue') {
+    g.rounds = Math.max(4, Math.min(7, ps.length)); g.solved = 0; g.been = []; g.tries = 0; r.phase = 'call';
   } else if (kind === 'fries') {
     g.total = 0; menu(r, rnd);
   } else if (kind === 'fib') { // everyone answers one question about themselves first; then one round per person
@@ -110,7 +112,7 @@ function menu(r, rnd) {
 }
 function dealTaps(r, rnd) {
   const g = r.g; g.in = {};
-  g.taps = shuffle([...deal(r, 'ever', EVER, 12, rnd), ...deal(r, 'local', EVER_LOCAL, 4, rnd)], rnd); r.phase = 'tap';
+  g.taps = shuffle([...deal(r, 'ever', EVER, g.tries ? 8 : 12, rnd), ...deal(r, 'local', EVER_LOCAL, g.tries ? 2 : 4, rnd)], rnd); r.phase = 'tap';
 }
 // Only 2 or 3 matching people make a round. If just one person said yes, nobody is ever told.
 function findPairs(r, got, rnd) {
@@ -119,17 +121,18 @@ function findPairs(r, got, rnd) {
   for (const [i, it] of g.taps.entries()) {
     const yes = ids.filter((id) => got[id][i]);
     if (yes.length > 1 && (yes.length === 2 || (yes.length === 3 && ids.length > 4))) pool.push({ ...it, who: yes });
-    else if (yes.length > 2 && (g.act === 2 || yes.length === ids.length)) g.crowd.push({ t: it.t, n: yes.length, all: yes.length === ids.length, by: it.by });
+    else if (yes.length > 2 && (g.act === 2 || yes.length === ids.length)) g.crowd.push({ t: it.t, n: yes.length, all: yes.length === live(r).length, by: it.by });
   }
+  if (g.act !== 2) for (const [x, a] of ids.entries()) for (const b of ids.slice(x + 1)) { const k = a + '|' + b, n = g.taps.filter((_, i) => got[a][i] && got[b][i]).length; if (n) (g.same ??= {})[k] = (g.same[k] || g.same[b + '|' + a] || 0) + n; }
   const rest = shuffle(pool, rnd);
   while (rest.length && g.items.length < g.base + (g.act === 2 ? 5 : 4)) { // spread it around: new faces first, then real pairs, then local ones
-    const cost = (x) => x.who.reduce((n, id) => n + (seen[id] || 0) * 2, 0) + (x.who.length - 2) + (x.ask ? 0 : .5);
+    const cost = (x) => x.who.reduce((n, id) => n + (seen[id] || 0) * 2, 0) + (x.who.length - 2) + (x.loc ? 0 : .5);
     rest.sort((a, b) => cost(a) - cost(b)); const x = rest.shift(); x.who.forEach((id) => { seen[id] = (seen[id] || 0) + 1; }); g.items.push(x);
   }
 }
 const live = (r) => r.g.ps.filter((id) => !(r.gone || []).includes(id));
 const pl = (r, id) => r.players.find((p) => p.id === id);
-const COLLECT = ['mine', 'order', 'tap', 'guess', 'pick', 'make', 'write', 'vote', 'answer'];
+const COLLECT = ['clues', 'mine', 'order', 'tap', 'guess', 'pick', 'make', 'write', 'vote', 'answer'];
 const bookFor = (g, id) => g.books[(g.ps.indexOf(id) + Math.max(0, g.round - 1)) % g.ps.length];
 const optOf = (g, i) => g.opts[i];
 const subject = (r) => (r.kind === 'fib' && r.phase !== 'pick' ? r.g?.items[r.g.round]?.by : null);
@@ -140,17 +143,21 @@ export const isDone = (r, id) => !!r.g && (r.g.in[id] !== undefined || (r.phase 
 // Returns null when accepted, or a short reason the player can read.
 export function submit(r, id, v, rnd = Math.random) {
   const g = r.g;
+  if (r.kind === 'clue' && g && live(r).includes(id) && clueMove(r, id, v, rnd)) return null;
   if (!g || !COLLECT.includes(r.phase) || !g.ps.includes(id)) return 'Not right now.';
   if (g.in[id] !== undefined) return null;
-  if (r.phase === 'mine') g.in[id] = clean(v, 70).replace(/[.!\s]+$/, ''); // empty means "skip me"
+  if (r.phase === 'clues') {
+    const a = (Array.isArray(v) ? v : []).slice(0, cluesEach(r)).map((t) => clean(t, 24)).filter(Boolean);
+    if (a.some((t) => /\s/.test(t))) return 'Just one word.'; if (a.some((t) => same(t) === same(g.word))) return 'You can\'t use the word itself.'; g.in[id] = a; // an empty list means "no clue from me"
+  } else if (r.phase === 'mine') g.in[id] = clean(v, 70).replace(/[.!\s]+$/, ''); // empty means "skip me"
   else if (r.phase === 'order') {
     if (!Number.isInteger(v) || !g.dishes[v]) return 'Pick something.'; if (g.hate[id]?.includes(v)) return 'You won\'t eat that.'; g.in[id] = v;
   } else if (r.phase === 'tap') {
     if (!Array.isArray(v) || v.length !== g.taps.length) return 'Finish them all first.'; g.in[id] = v.map((x, i) => x === 1 || !!g.taps[i].by?.includes(id));
   } else if (r.phase === 'guess') {
     const it = g.items[g.round], a = [...new Set(Array.isArray(v) ? v : [])].filter((x) => live(r).includes(x)), mine = it.who.includes(id);
-    if (a.length !== it.who.length) return `Pick ${it.who.length} people.`;
-    if (mine && !a.includes(id)) return 'You\'re one of them, remember?';
+    if (mine && !a.includes(id)) return 'You\'re one of them, remember?'; const more = it.who.length - a.length;
+    if (more) return more > 0 ? `Pick ${more} more ${more === 1 ? 'person' : 'people'}.` : 'That\'s too many people.';
     g.in[id] = a;
   } else if (r.phase === 'pick') {
     const t = clean(v?.v, 50); if (!Number.isInteger(v?.q) || !g.ask[id][v.q]) return 'Pick a question first.'; if (!t) return 'Write your answer first.';
@@ -178,17 +185,32 @@ export function submit(r, id, v, rnd = Math.random) {
   return null;
 }
 
+/* One Clue: somebody volunteers to guess, everyone else writes one word, matching clues vanish. */
+const same = (t) => { const k = String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); return k.length > 3 ? k.replace(/s$/, '') : k; };
+const cluesEach = (r) => (live(r).length < 5 ? 2 : 1);
+function clueMove(r, id, v, rnd) { // true when it was one of this game's own moves
+  const g = r.g;
+  if (r.phase === 'call') {
+    const l = live(r), left = l.filter((x) => !g.been.includes(x)); if (v !== 'me' && v !== 'any') return false;
+    g.guesser = v === 'me' ? id : shuffle(left.length ? left : l, rnd)[0]; g.been.push(g.guesser); g.word = deal(r, 'word', WORDS, 1, rnd)[0].w; g.in = { [g.guesser]: [] }; g.keep = g.lost = null; r.phase = 'clues'; return true;
+  }
+  if (r.phase === 'clues' && v === 'swap' && id !== g.guesser) { if (Object.keys(g.in).length === 1) { g.word = deal(r, 'word', WORDS, 1, rnd)[0].w; g.tries++; } return true; }
+  if (r.phase === 'say' && (v === 'yes' || v === 'no') && id !== g.guesser) { g.ok = v === 'yes'; if (g.ok) g.solved++; r.phase = 'result'; return true; }
+  return false;
+}
+
 export function settle(r, rnd = Math.random) {
   if (r.g && COLLECT.includes(r.phase) && live(r).every((id) => isDone(r, id))) close(r, rnd);
 }
 
 // Host taps "Go on without them".
-export function force(r, rnd = Math.random) { if (r.g && COLLECT.includes(r.phase) && !(r.phase === 'pick' && !Object.keys(r.g.in).length) && !(r.phase === 'tap' && Object.keys(r.g.in).length < 3)) close(r, rnd); }
+export function force(r, rnd = Math.random) { if (r.g && COLLECT.includes(r.phase) && !(r.phase === 'pick' && !Object.keys(r.g.in).length) && !(r.phase === 'tap' && Object.keys(r.g.in).length < 2)) close(r, rnd); }
 
 // "Food's here": jump to the payoff with whatever the table has made so far.
-export const canWrap = (r) => !!r.g && ((r.phase === 'make' && r.g.round >= 2) || (r.kind !== 'doodle' && r.g.round > 0 && !['final', 'pick'].includes(r.phase) && !(r.phase === 'tap' && r.g.act === 1)) || (r.kind !== 'doodle' && r.phase === 'result'));
+export const canWrap = (r) => !!r.g && ((r.phase === 'make' && r.g.round >= 2) || (r.kind !== 'doodle' && r.g.round > 0 && !['final', 'pick'].includes(r.phase) && r.kind !== 'clue' && !(r.phase === 'tap' && r.g.act === 1)) || (r.kind !== 'doodle' && r.phase === 'result'));
 export function wrap(r) {
   if (!canWrap(r)) return; const g = r.g; g.in = {};
+  if (r.kind === 'fries' && r.phase === 'result' && g.won) (g.score ??= []).push(g.tries);
   if (r.phase === 'make') { r.phase = 'show'; g.book = 0; g.page = 0; } else r.phase = 'final';
 }
 
@@ -197,6 +219,11 @@ function close(r, rnd) {
   if (r.phase === 'order') {
     g.last = got; g.total++; const n = new Set(Object.values(got)).size;
     g.won = live(r).length <= g.dishes.length && n === g.dishes.length; g.log.push(n); r.phase = 'result'; return;
+  }
+  if (r.phase === 'clues') { // clues that match wipe each other out
+    const all = Object.entries(got).filter(([id]) => id !== g.guesser).flatMap(([, a]) => a), n = {}; all.forEach((t) => { n[same(t)] = (n[same(t)] || 0) + 1; });
+    g.keep = shuffle(all.filter((t) => n[same(t)] === 1), rnd); const seen = {}; g.lost = all.filter((t) => n[same(t)] > 1 && !seen[same(t)] && (seen[same(t)] = 1)).map((t) => ({ t, n: n[same(t)] }));
+    g.ok = null; r.phase = g.keep.length ? 'say' : 'result'; return;
   }
   if (r.phase === 'mine') { // act 2: the table's own lines, mixed up, with nobody's name on them
     const map = new Map();
@@ -210,7 +237,7 @@ function close(r, rnd) {
   if (r.phase === 'tap') {
     findPairs(r, got, rnd); g.tries = (g.tries || 0) + 1;
     if (g.act === 2) { g.rounds = g.items.length; g.round = g.base - 1; g.act2 = true; return nextRound(r); }
-    if (g.items.length < 2 && g.tries < 3) return dealTaps(r, rnd); // nobody matched much, so ask some more
+    if (g.items.length < 2 && g.tries < 2) return dealTaps(r, rnd); // nobody matched much, so ask some more
     g.items.sort((a, b) => b.who.length - a.who.length); // pairs land harder, so they come last
     g.rounds = g.items.length; r.phase = g.rounds ? 'guess' : 'mine'; return;
   }
@@ -273,7 +300,7 @@ function nextRound(r) {
   while (r.kind === 'fib' && g.round < g.rounds && !live(r).includes(g.items[g.round].by)) g.round++; // they went home
   g.opts = null; g.res = null; g.in = {};
   if (g.round >= g.rounds) r.phase = r.kind === 'pair' && g.act === 1 ? 'mine' : 'final';
-  else r.phase = { likely: 'vote', split: 'answer', pair: 'guess' }[r.kind] || 'write';
+  else r.phase = { likely: 'vote', split: 'answer', pair: 'guess', clue: 'call' }[r.kind] || 'write';
 }
 
 // Host's "Next" button. In Doodle Telephone it turns the page.
@@ -311,11 +338,19 @@ export function viewFor(r, id, on = () => true) {
     players: r.players.filter((p) => !(r.gone || []).includes(p.id)).map((p) => ({ id: p.id, name: p.name, c: p.c, score: p.score, on: on(p.id), done: isDone(r, p.id), sits: !!g && !g.ps.includes(p.id) })),
   };
   if (!g) return v;
+  v.left = r.players.filter((p) => (r.gone || []).includes(p.id)).map((p) => ({ id: p.id, name: p.name }));
   v.round = g.round; v.rounds = g.rounds; v.done = isDone(r, id); v.wrap = canWrap(r);
   if (r.phase === 'pick' && playing) v.ask = g.ask[id];
   if (r.kind === 'fries') {
     Object.assign(v, { dishes: g.dishes, tries: g.tries, max: triesFor(g), hate: g.hate[id] || [], won: !!g.won, total: g.total, scoreList: g.score || [], short: live(r).length < g.dishes.length });
     if (r.phase !== 'final') v.last = g.last; return v; // last = what everyone ordered on the try before
+  }
+  if (r.kind === 'clue') {
+    const me = g.guesser === id && ['clues', 'say'].includes(r.phase); v.guesser = g.guesser; v.solved = g.solved; v.been = g.been.includes(id);
+    if (r.phase === 'call' || r.phase === 'final') return v;
+    v.mine = g.guesser === id; if (!me) v.word = g.word; // the guesser's phone never gets the word early
+    if (r.phase === 'clues') { v.each = cluesEach(r); v.swap = Object.keys(g.in).length === 1; } else { v.keep = g.keep; v.lost = me ? g.lost.length : g.lost; v.ok = g.ok; }
+    return v;
   }
   if (r.kind === 'pair') {
     v.act = g.act; v.round = g.round - g.base; v.rounds = g.rounds - g.base;
@@ -324,6 +359,7 @@ export function viewFor(r, id, on = () => true) {
     if (r.phase === 'final') {
       v.found = g.items.slice(0, g.round).map(({ t, who, by }) => ({ t, who, own: !!by })); v.crowd = g.crowd.map(({ t, n, all, by }) => ({ t, n, all, own: !!by }));
       const mine = g.act2 && g.mine[id]; if (mine && ![...g.items, ...g.crowd].some((x) => x.by?.includes(id))) v.lonely = mine; // only ever sent to the person who wrote it
+      const top = Object.entries(g.same || {}).filter(([k]) => k.split('|').every((x) => live(r).includes(x))).sort((a, b) => b[1] - a[1]); if (top[0]?.[1] > 2 && top[1]?.[1] !== top[0][1]) v.twins = { who: top[0][0].split('|'), n: top[0][1] }; // just how many, never which ones
       return v;
     }
     const it = g.items[g.round]; v.t = it.t; v.count = it.who.length; v.mine = it.who.includes(id);
@@ -332,7 +368,7 @@ export function viewFor(r, id, on = () => true) {
   }
   if (r.phase === 'make' && playing) {
     if (g.round === 0) v.ideas = g.ideas[id];
-    else { const p = bookFor(g, id).pages[g.round - 1]; v.from = { name: pl(r, p.by)?.name || 'Someone', kind: p.kind, v: p.v }; }
+    else { const p = bookFor(g, id).pages[g.round - 1]; v.from = { name: pl(r, p.by)?.name || 'Someone', kind: p.kind, v: p.v, blank: p.kind === 'draw' && !p.v }; }
     v.draw = g.round % 2 === 1;
   }
   if (r.kind === 'doodle' && r.phase === 'final') v.trips = g.books.map((b) => { const w = b.pages.filter((p) => p.kind === 'text'); return { owner: b.owner, from: w[0]?.v, to: w.length > 1 ? w.at(-1).v : '' }; });
