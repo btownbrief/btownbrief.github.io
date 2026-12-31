@@ -12,6 +12,13 @@ const ART = [
 ];
 const LAUGH = ['Kevin', 'Moist', 'Three raccoons in a coat', 'My uncle, again', 'Lukewarm gravy', 'It was the goose', 'Ask your mother', 'Extra wet nachos', 'Legally, I can\'t say', 'Dave\'s Regret'];
 const LIE = ['a canoe', 'gravy', 'an old boot', 'moonshine', 'a goose', 'two left shoes', 'cough syrup', 'a trombone'];
+// Stay put if you were the only one who ordered it, otherwise go for something nobody got.
+const order = (v, id) => {
+  const ok = v.dishes.map((_, i) => i).filter((i) => !v.hate.includes(i)), got = Object.values(v.last || {});
+  if (v.last && got.filter((d) => d === v.last[id]).length === 1) return v.last[id];
+  const open = ok.filter((i) => !got.includes(i)); return any(open.length && Math.random() < .8 ? open : ok);
+};
+const MINE = ['I talk to my plants', 'I wave at dogs, not their owners', 'I still can\'t whistle', 'I read the last page first', 'I say "you too" when the waiter says enjoy your meal', 'I hum while I eat', 'I\'m scared of geese', 'I have a favorite burner on the stove'];
 export function makePals(room, submit) {
   const ids = ['pal1', 'pal2', 'pal3']; ['Grandma', 'Uncle Bo', 'Maya'].forEach((n, i) => join(room, ids[i], n));
   let ts = [];
@@ -19,10 +26,10 @@ export function makePals(room, submit) {
     ids, stop: () => ts.forEach(clearTimeout),
     think() {
       ts.forEach(clearTimeout); ts = [];
-      if (!['make', 'write', 'vote', 'answer'].includes(room.phase)) return;
+      if (!['mine', 'order', 'tap', 'guess', 'pick', 'make', 'write', 'vote', 'answer'].includes(room.phase)) return;
       ids.forEach((id, i) => ts.push(setTimeout(() => {
         const v = viewFor(room, id); if (v.done || !v.playing) return;
-        submit(id, v.phase === 'make' ? (v.draw ? any(ART) : v.from ? any(DOODLE) : any(DOODLE))
+        submit(id, v.phase === 'mine' ? any(MINE) : v.phase === 'order' ? order(v, id) : v.phase === 'tap' ? v.taps.map(() => +(Math.random() < .4)) : v.phase === 'guess' ? [...(v.mine ? [id] : []), ...room.g.ps.filter((x) => x !== id).sort(() => Math.random() - .5)].slice(0, v.count) : v.phase === 'pick' ? { q: 0, v: any(LIE) } : v.phase === 'make' ? (v.draw ? any(ART) : v.from ? any(DOODLE) : any(DOODLE))
           : v.phase === 'write' ? any(v.kind === 'fib' ? LIE : LAUGH)
             : v.phase === 'vote' ? (v.kind === 'likely' ? any(room.g.ps) : any(v.opts.map((o, k) => (o.mine ? -1 : k)).filter((k) => k >= 0)))
               : { side: any(['a', 'b']), guess: Math.floor(Math.random() * 5) });

@@ -77,37 +77,101 @@ async function askTilt() {
 export function faker() {
   const g = byId('faker');
   roster(g, 3, 10, (ps) => {
-    let deck = null;
+    let deck = null, mystery = false;
     const pick = () => {
+      screen(g, `<h2>Which way?</h2><div class="stack"><button class="opt truth" data-do="mode" data-v="1">Mystery<small>One person has a slightly different word. Nobody knows who, not even them. Start with this one.</small></button><button class="opt" data-do="mode" data-v="0">Classic<small>One person has no idea what the word is, and has to bluff.</small></button></div>`);
+      base(g, { mode: (m) => { mystery = m === '1'; if (mystery) return deal(); topic(); } });
+    };
+    const topic = () => {
       screen(g, `<h2>What about?</h2><div class="stack">${['Surprise us', ...D.FAKER.map((d) => d.name)].map((n, i) => `<button class="opt" data-do="deck" data-v="${i - 1}">${esc(n)}</button>`).join('')}</div>`);
       base(g, { deck: (i) => { deck = +i; deal(); } });
     };
     const deal = () => {
-      const d = D.FAKER[deck < 0 ? Math.floor(Math.random() * D.FAKER.length) : deck], word = draw('faker-' + d.name, d.words), who = Math.floor(Math.random() * ps.length);
+      const d = mystery ? null : D.FAKER[deck < 0 ? Math.floor(Math.random() * D.FAKER.length) : deck], who = Math.floor(Math.random() * ps.length);
+      let word, odd = ''; if (mystery) { const p = draw('faker-pairs', D.PAIRS, (x) => x[0]), f = Math.random() < .5; word = p[f ? 0 : 1]; odd = p[f ? 1 : 0]; } else word = draw('faker-' + d.name, d.words);
+      const card = (i) => (mystery ? `<span class="lead">Your word</span><b class="big">${esc(i === who ? odd : word)}</b>` : i === who ? `<b class="big">You're the faker!</b><span class="lead">It's one of the ${esc(d.name.toLowerCase())}</span>` : `<span class="lead">${esc(d.name)}</span><b class="big">${esc(word)}</b>`);
       let i = 0;
       const pass = () => {
         screen(g, `<div class="mid ctr"><h2>Pass the phone to ${esc(ps[i])}</h2><p class="lead">Everyone else, look away.</p>
           <button class="hold" id="hold"><b class="disp" style="font-size:26px">Press and hold to peek</b></button></div><button class="btn y" data-do="ok" id="ok" disabled>${i < ps.length - 1 ? 'I\'ve got it. Hide it!' : 'Everyone\'s seen it'}</button>`);
         const h = $('#hold'), cover = h.innerHTML;
-        const show = (e) => { e.preventDefault(); h.innerHTML = i === who ? `<b class="big">You're the faker!</b><span class="lead">It's from: ${esc(d.name)}</span>` : `<span class="lead">${esc(d.name)}</span><b class="big">${esc(word)}</b>`; $('#ok').disabled = false; };
+        const show = (e) => { e.preventDefault(); h.innerHTML = card(i); $('#ok').disabled = false; };
         const hide = () => { h.innerHTML = cover; };
         h.onpointerdown = show; h.onpointerup = h.onpointercancel = h.onpointerleave = h.onblur = hide; h.oncontextmenu = (e) => e.preventDefault();
         h.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') show(e); }; h.onkeyup = hide;
         base(g, { ok: () => { if (++i < ps.length) pass(); else talk(); } });
       };
       const talk = () => {
-        const first = ps[Math.floor(Math.random() * ps.length)];
-        screen(g, `<div class="mid ctr"><h2>${esc(first)} goes first</h2><p class="lead">Go around the table. Say one word about it, then talk it over. When you're ready, everybody points on three.</p></div><button class="btn y" data-do="show">Who was the faker?</button>`);
+        let f = Math.floor(Math.random() * ps.length); if (!mystery && f === who && Math.random() < .7) f = (f + 1 + Math.floor(Math.random() * (ps.length - 1))) % ps.length; // going first with no word is brutal, so it's rare
+        screen(g, `<h2>${esc(ps[f])} goes first</h2><p class="lead">${mystery ? 'Go around. Everybody describes their word a little. Stuck? Say a color. Then go around once more. Starting to think you\'re the odd one out? Blend in.' : 'Go around. Everybody says one word about it, and it has to be new. Too obvious and you help the faker. Too weird and you look like one.'} Then point on three.</p>${mystery ? '' : `<div class="paper"><p class="lead"><b>It's one of these</b></p><div class="chips wl">${d.words.map((w) => `<span>${esc(w)}</span>`).join('')}</div></div>`}<div class="mid"></div><button class="btn y" data-do="show">${mystery ? 'Who had the other word?' : 'Who was the faker?'}</button>`);
         base(g, { show: () => end() });
       };
       const end = () => {
-        screen(g, `<div class="mid ctr"><p class="lead">The faker was</p><p class="big pop">${esc(ps[who])}</p><p class="lead">Caught? They get one guess at the word before you look.</p><button class="btn w" data-do="word" id="wd">Show the word</button></div><button class="btn y" data-do="again">Play again</button><button class="btn o" data-do="back">Different topic</button>`);
+        const foot = `<button class="btn y" data-do="again">Play again</button><button class="btn o" data-do="back">Change the game</button>`;
+        screen(g, mystery ? `<div class="mid ctr"><p class="lead">The odd one out was</p><p class="big pop">${esc(ps[who])}</p><p class="paper lead"><span>${esc(ps[who])} had <b>${esc(odd)}</b>.<br>Everyone else had <b>${esc(word)}</b>.</span></p></div>${foot}`
+          : `<div class="mid ctr"><p class="lead">The faker was</p><p class="big pop">${esc(ps[who])}</p><p class="lead">Caught? They get one guess at the word before you look.</p><button class="btn w" data-do="word" id="wd">Show the word</button></div>${foot}`);
         base(g, { word: () => { $('#wd').outerHTML = `<p class="paper big pop">${esc(word)}</p>`; }, again: deal, back: pick });
       };
       pass();
     };
     pick();
   });
+}
+
+/* ---------- In Sync ---------- */
+export function sync() {
+  const g = byId('sync'); let t = null, best = store.get('sync-best', 0); onLeave(() => clearTimeout(t));
+  const fresh = () => turn(1, ...draw('sync', D.SEEDS, (x) => x[0] + x[1]));
+  const turn = (n, a, b) => {
+    screen(g, `<p class="lead">${n === 1 ? 'Everybody plays. No typing, no turns.' : `Try ${n}`}</p>${n === 1 ? `<h2>What one word connects these?</h2><div class="stack"><p class="say ctr">${esc(a)}</p><p class="say ctr">${esc(b)}</p></div>` : '<h2>So close. Pick two of the words you just heard.</h2><p class="lead">Now what one word connects those? Don\'t reuse any.</p>'}<div class="mid"></div><button class="btn y big2" data-do="go">Everybody got one? Go</button>${n > 2 ? '<button class="btn o" data-do="new">Give us new words</button>' : ''}`);
+    base(g, { go: () => count(n), new: fresh });
+  };
+  const count = (n) => {
+    let c = 3; screen(g, `<div class="mid ctr"><p class="count" id="c" aria-live="assertive">3</p></div>`); base(g, {});
+    const tick = () => { if (--c) { $('#c').textContent = c; buzz(40); t = setTimeout(tick, 750); return; }
+      buzz(200); screen(g, `<div class="mid ctr"><p class="count pop" style="font-size:104px">Say it!</p><p class="lead">Did any two of you match? Too loud to tell? Say yours again to the person next to you.</p></div><div class="two"><button class="btn w big2" data-do="no">Nope</button><button class="btn y big2" data-do="yes">Same word!</button></div>`);
+      base(g, { no: () => turn(n + 1), yes: () => win(n) }); };
+    t = setTimeout(tick, 750);
+  };
+  const win = (n) => {
+    const rec = !best || n < best; if (rec) { best = n; store.set('sync-best', n); } buzz([60, 40, 60, 40, 200]);
+    screen(g, `<div class="mid ctr"><p class="lead">High five your match! In sync in</p><p class="count pop">${n}</p><h2>${n === 1 ? 'First try. That\'s spooky.' : n < 5 ? 'Two brains, one word.' : 'You got there. Eventually.'}</h2><p class="lead">${rec && n > 1 ? 'That\'s the one to beat.' : best < n ? `The record is ${best}.` : ''}</p></div><button class="btn y" data-do="go">New words</button>`);
+    base(g, { go: fresh });
+  };
+  fresh();
+}
+
+/* ---------- Close Enough ---------- */
+export function close() {
+  const g = byId('close'), N = 5; let n = 0, hits = 0; const say = (x) => x.toLocaleString('en-US');
+  const round = () => {
+    const it = draw('nums-' + 'LG'[n % 2], D.NUMS.filter((x) => x.at === 'LG'[n % 2]), (x) => x.q); let list = [];
+    const ask = () => {
+      screen(g, `<p class="lead">Question ${n + 1} of ${N}</p><h2>${esc(it.q)}</h2><p class="lead">${list.length ? 'Keep them coming. Wild guesses welcome.' : 'Everybody shouts a number. Type each one in.'}</p>
+        <form data-do="add" class="row"><input class="field" name="n" id="nm" inputmode="decimal" maxlength="9" placeholder="A guess" autocomplete="off" enterkeyhint="done" aria-label="A guess"><button class="btn w">Add</button></form>
+        <div class="chips">${list.map((x, i) => `<button class="chip" data-do="drop" data-v="${i}" aria-label="Remove ${say(x)}">${say(x)} ×</button>`).join('')}</div><div class="mid"></div><button class="btn y" data-do="done" ${list.length < 2 ? 'disabled' : ''}>${list.length < 2 ? 'Get at least two' : 'That\'s everyone'}</button>`);
+    };
+    const add = (v) => { const t = String(v).replace(/[^\d.]/g, ''), x = parseFloat(t); if (t && Number.isFinite(x) && !list.includes(x) && list.length < 10) list.push(x); };
+    base(g, { add: (f) => { add(f.get('n')); ask(); $('#nm').focus(); }, drop: (i) => { list.splice(+i, 1); ask(); }, done: () => { add($('#nm').value); if (list.length > 1) choose(); } });
+    ask();
+    const choose = () => {
+      list.sort((a, b) => a - b);
+      screen(g, `<h2>Whose number is closest?</h2><p class="lead">${esc(it.q)}</p><p class="lead"><b>On three, everybody points at one. Then settle it and tap the table's pick.</b></p><div class="grid2">${list.map((x) => `<button class="opt ctr num" data-do="pick" data-v="${x}">${say(x)}</button>`).join('')}</div>`);
+      base(g, { pick: (v) => show(+v) });
+    };
+    const show = (v) => {
+      const off = Math.min(...list.map((x) => Math.abs(x - it.a))), near = list.filter((x) => Math.abs(x - it.a) === off), hit = near.includes(v); if (hit) hits++; n++;
+      const far = off > it.a * .6, dead = off === 0;
+      buzz(hit ? [60, 40, 200] : 80);
+      screen(g, `<p class="lead">${esc(it.q)}</p><p class="count pop ctr" style="font-size:${it.a > 99999 ? 72 : 96}px">${say(it.a)}</p><h2>${dead && hit ? 'Exactly right! Who was that?' : dead ? `Somebody said exactly ${say(near[0])}. You picked ${say(v)}.` : hit ? (far ? 'Best of a bad bunch. It counts!' : 'You picked the closest one!') : `You had it! Somebody said ${say(near[0])}. Nobody listened.`}</h2><p class="paper lead"><span><b>Now talk.</b> ${esc(it.ask)}</span></p><div class="mid"></div><button class="btn y" data-do="go">${n < N ? 'Next question' : 'How did we do?'}</button>`);
+      base(g, { go: n < N ? round : end });
+    };
+  };
+  const end = () => {
+    screen(g, `<div class="mid ctr"><p class="lead">You trusted the right person</p><p class="count pop">${hits}</p><h2>out of ${N}. ${['You should listen to each other more.', 'You should listen to each other more.', 'Not bad for a bunch of guessers.', 'Not bad for a bunch of guessers.', 'This table knows things.', 'Unbelievable. Go buy a lottery ticket.'][hits]}</h2></div><button class="btn y" data-do="go">Five more</button><button class="btn o" data-do="quit">Pick another game</button>`);
+    base(g, { go: () => { n = hits = 0; round(); } });
+  };
+  round();
 }
 
 /* ---------- Guess the President ---------- */
@@ -165,24 +229,25 @@ const dialSvg = (target, needle) => {
 };
 export function dial() {
   const g = byId('dial'); let total = 0, n = 0;
-  const turn = () => {
+  const turn = (swapped) => {
     const [a, b] = draw('dial', D.DIAL, (x) => x[0]); const target = 6 + Math.random() * 88; let v = 50;
     const ends = `<div class="ends"><span>${esc(a)}</span><span>${esc(b)}</span></div>`, title = `Turn ${n + 1} of 6`;
     screen(g, `<div class="mid ctr"><h2>Who's giving the clue?</h2><p class="lead">Take the phone and keep it to yourself.</p></div><button class="btn y" data-do="see">I've got the phone. Show me</button>`, title);
-    base(g, { see: () => {
-      screen(g, `<h2>Give one clue for this spot</h2>${dialSvg(target)}${ends}<p class="lead">Think of something that sits right at the blue bit between those two. Say it once, and no other hints.</p><div class="mid"></div><button class="btn y" data-do="hide">Hide it and pass the phone</button>`, title);
-      base(g, { hide: guess });
-    } });
+    const see = () => {
+      screen(g, `<h2>Give one clue for this spot</h2>${dialSvg(target)}${ends}<p class="lead">Name something that lands right on the blue. It's best if it's somebody or something you all know, like Gran's sofa. No other hints.</p><div class="mid"></div><button class="btn y" data-do="hide">Hide it and pass the phone</button>${swapped ? '' : '<button class="btn o" data-do="swap">I\'ve got nothing. New one</button>'}`, title);
+      base(g, { hide: guess, swap: () => turn(true) });
+    };
+    if (swapped === true) setTimeout(see); else base(g, { see });
     const guess = () => {
-      screen(g, `<h2>Where does the clue go?</h2><div id="dw">${dialSvg(null, v)}</div>${ends}<input type="range" id="rg" min="0" max="100" value="50" aria-label="Needle position"><p class="lead">Argue about it, then drag the needle.</p><div class="mid"></div><button class="btn y" data-do="lock">Lock it in</button>`, title);
+      screen(g, `<h2>Where does the clue go?</h2><div id="dw">${dialSvg(null, v)}</div>${ends}<input type="range" id="rg" min="0" max="100" value="50" aria-label="Needle position"><p class="lead">On three, everybody points to their spot. Then argue, and drag the needle.</p><div class="mid"></div><button class="btn y" data-do="lock">Lock it in</button>`, title);
       const set = (n2) => { v = Math.max(0, Math.min(100, n2)); $('#rg').value = v; const [x, y] = xy(v, 122); $('#nd').setAttribute('d', `M160 160L${x} ${y}`); };
       const d = $('#dial'); const mv = (e) => { const r = d.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * 320 - 160, py = 160 - (e.clientY - r.top) / r.height * 176; set(100 * (1 - Math.atan2(Math.max(0, py), px) / Math.PI)); };
       d.onpointerdown = (e) => { d.setPointerCapture(e.pointerId); mv(e); }; d.onpointermove = (e) => { if (d.hasPointerCapture(e.pointerId)) mv(e); };
       $('#rg').oninput = (e) => set(+e.target.value);
       base(g, { lock: () => {
         const off = Math.abs(v - target), pts = off <= 3.5 ? 4 : off <= 9 ? 3 : off <= 15 ? 2 : 0; total += pts; n++;
-        screen(g, `<h2>${['Not even close!', '', 'Close enough. 2 points', 'So close! 3 points', 'Right on it! 4 points'][pts]}</h2>${dialSvg(target, v)}${ends}<p class="lead">You're at ${total} out of ${n * 4}.</p><div class="mid"></div><button class="btn y" data-do="go">${n < 6 ? 'Next person gives a clue' : 'See how you did'}</button>`, title);
-        base(g, { go: n < 6 ? turn : fin });
+        screen(g, `<h2>${['Not even close!', '', 'Close enough. 2 points', 'So close! 3 points', 'Right on it! 4 points'][pts]}</h2>${dialSvg(target, v)}${ends}<p class="lead">${pts === 4 ? '' : 'So, clue giver, explain yourself. '}You're at ${total} out of ${n * 4}.</p><div class="mid"></div><button class="btn y" data-do="go">${n < 6 ? 'Next person gives a clue' : 'See how you did'}</button>`, title);
+        base(g, { go: n < 6 ? () => turn() : fin });
       } });
     };
   };
@@ -204,9 +269,9 @@ export async function hear(first) {
     const s = past[i];
     screen(g, `<div class="chips">${decks.map((d) => `<button class="chip" data-do="deck" data-v="${d.id}" aria-pressed="${d === deck}">${d.name}</button>`).join('')}</div>
       <div class="paper pop">${s.fact ? `<p class="disp" style="font-size:25px;font-weight:800">${esc(s.fact)}</p>` : ''}<p class="${s.fact ? 'lead' : 'disp'}" style="${s.fact ? '' : 'font-size:30px;font-weight:800'}">${esc(s.ask)}</p>${s.url?.startsWith('https://') ? `<p class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">From ${esc(s.source)}</a></p>` : ''}</div>
-      <div id="more"><button class="btn o" data-do="more">Keep it going</button></div><div class="mid"></div>
-      <div class="two"><button class="btn w" data-do="prev" ${i ? '' : 'disabled'}>Back</button><button class="btn" data-do="next">Next</button></div>`);
+      <div id="more"><button class="btn y" data-do="more">It went quiet</button></div><div class="mid"></div>
+      <p class="lead ctr">People talking? Put the phone down.</p><div class="two"><button class="btn w" data-do="prev" ${i ? '' : 'disabled'}>Back</button><button class="btn w" data-do="next">Something else</button></div>`);
   };
-  base(g, { deck: (d) => { deck = decks.find((x) => x.id === d); past = past.slice(0, i + 1); fwd(); }, next: fwd, prev: () => { if (i) { i--; show(); } }, more: () => { $('#more').innerHTML = `<p class="paper lead pop">${esc(past[i].more)}</p>`; } });
+  base(g, { deck: (d) => { deck = decks.find((x) => x.id === d); past = past.slice(0, i + 1); fwd(); }, next: fwd, prev: () => { if (i) { i--; show(); } }, more: () => { const s = past[i]; $('#more').innerHTML = `<div class="paper pop"><p class="lead">Pick somebody and guess what they'd say. Let them set you straight.</p>${s.split ? `<p class="disp" style="font-size:23px;font-weight:800">${esc(s.split)}</p><p class="lead">${esc(s.a)}, or ${esc(s.b)}?</p>` : ''}${s.more ? `<p class="lead">${esc(s.more)}</p>` : ''}</div>`; } });
   fwd();
 }

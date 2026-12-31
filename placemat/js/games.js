@@ -8,6 +8,12 @@ export const SOLO = [
   { id: 'faker', name: 'Faker', bg: '#7a3fc4', line: 'Everybody knows the secret word, except one person who has to fake it.', meta: '3 to 10 people',
     ic: ic(`${face(17, 38, 12, '#ffc61a')}${face(47, 38, 12, '#ffc61a')}<circle cx="32" cy="28" r="14" fill="#ef4f8f"/><path d="M20 24h24v7q-6 5-12 0q-6 5-12 0z" fill="#1d2140"/><path d="M27 37h10"/>`),
     how: ['Pass the phone around. Hold the card to see the secret word. One of you only sees "You\'re the faker."', 'Go around the table. Each person says one word about it. Not too obvious!', 'Talk it out, then everybody points at who they think is faking.', 'If you catch the faker, they get one guess at the word to steal the win.'] },
+  { id: 'sync', name: 'In Sync', bg: '#1f6fe0', line: 'Two words show up. On three, everybody says the one word that connects them. Did any two of you match?', meta: '2 or more people. Great with strangers',
+    ic: ic(`${face(15, 42, 12, '#ffc61a')}${face(49, 42, 12, '#ffd9b0')}<path d="M8 8h48v14H36l-4 6-4-6H8z" fill="#fff"/><path d="M17 15h30"/>`),
+    how: ['The phone shows two words. Everybody thinks of one word that connects them.', 'On the count, all say it out loud at once.', 'If any two people match, you win. High five.', 'No match? Pick two of the words you just heard and connect those.'] },
+  { id: 'close', name: 'Close Enough', bg: '#138a4e', line: 'Nobody knows the answer. Everybody guesses anyway. Can the table pick whose number is closest?', meta: '2 to 10 people. Lots of it from around here',
+    ic: ic('<path d="M18 14h28v6q8 4 8 12v18q0 8-8 8H18q-8 0-8-8V32q0-8 8-12z" fill="#fff"/><path d="M16 6h32v8H16z" fill="#1f6fe0"/><circle cx="21" cy="48" r="5" fill="#d92b34"/><circle cx="33" cy="49" r="5" fill="#ffc61a"/><circle cx="45" cy="47" r="5" fill="#ef4f8f"/><circle cx="27" cy="38" r="5" fill="#138a4e"/><circle cx="39" cy="37" r="5" fill="#f57a1f"/>'),
+    how: ['The phone asks for a number nobody would know. Everybody shouts a guess.', 'Type the guesses in. Then the table picks whichever one it trusts most.', 'You score if you picked the closest. Five questions, one team.'] },
   { id: 'president', name: 'Guess the President', bg: '#d92b34', line: 'Five clues, from sneaky to obvious. Guess early for more points.', meta: '2 or more people',
     ic: ic('<path d="M17 60q0-14 15-14t15 14" fill="#1f6fe0"/><circle cx="32" cy="34" r="13" fill="#ffd9b0"/><path d="M20 38q3 13 12 13t12-13q-5 5-12 4-7 1-12-4z" fill="#1d2140"/><path d="M12 21h40M20 20V5h24v15z" fill="#1d2140"/><path d="M20 15h24" stroke="#d92b34"/><path d="M28 32v.1M36 32v.1"/>'),
     how: ['Put the phone in the middle. Someone reads the first clue out loud.', 'Anybody can shout one guess per clue.', 'Nobody has it? Show the next clue. It\'s worth one point less.', 'Tap who got it, and go again.'] },
@@ -19,15 +25,21 @@ export const SOLO = [
     how: ['One person peeks at where the target is hiding between two opposites.', 'They give one clue that fits that exact spot. Between Cold and Hot, "soup" is pretty far to the hot side.', 'Everyone else argues, then drags the needle.', 'Closer is better: 4, 3 or 2 points. You\'re all on one team, over 6 turns.'] },
   { id: 'hear', name: 'Did You Hear?', bg: '#ffc61a', on: '#1d2140', line: 'What\'s going on around town, and a question to get people talking.', meta: 'Any number',
     ic: ic('<rect x="8" y="12" width="40" height="42" rx="3" fill="#fff"/><path d="M15 21h26M15 30h11M15 38h11M15 46h26"/><rect x="31" y="29" width="11" height="10" fill="#1f6fe0"/><path d="M53 14q6 8 0 17" stroke="#d92b34"/>'),
-    how: ['Read the card out loud, then ask the question.', 'That\'s the whole game. Let people talk.', 'Gone quiet? Tap "Keep it going" for another question.', 'Next card when you\'re ready. Nobody wins, everybody catches up.'] },
+    how: ['Somebody reads the news out loud. If people start talking, you\'re done. Put the phone down.', 'Went quiet? Tap "It went quiet" and guess what somebody at the table would say.', 'They tell you how wrong you are. That\'s where the good stories are.'] },
 ];
 export const MULTI = [
-  { id: 'doodle', name: 'Doodle Telephone', bg: '#ef4f8f', on: '#1d2140', line: 'Write it, draw it, guess it, pass it on. Watch it fall apart.', meta: '3 to 10 phones, about 10 minutes',
+  { id: 'fries', name: 'Did Anybody Get Fries?', bg: '#f57a1f', on: '#1d2140', line: 'Order one of everything for the table, without talking. How hard can it be?', meta: '3 to 10 phones, about 5 minutes. Great with strangers',
+    ic: ic('<path d="M22 30V10h7v20M30 30V6h7v24M38 30l3-19 6 1-3 20" fill="#ffc61a"/><path d="M14 28h36l-5 30H19z" fill="#d92b34"/>'),
+    how: ['There\'s one dish for each person. The table needs one of everything.', 'Everyone orders in secret. No talking, no pointing, no eyebrows.', 'See who got what. Too many beans? Send it back and try again.', 'Each menu gets harder, with things you secretly won\'t eat. Feed the table in as few tries as you can.'] },
+  { id: 'pair', name: 'You Two', bg: '#d92b34', line: 'Never Have I Ever, but the phones find out what two of you have in common. Everybody guesses who.', meta: '4 to 10 phones, about 8 minutes. Great with strangers',
+    ic: ic(`${face(18, 34, 13, '#ffc61a')}${face(46, 34, 13, '#ffd9b0')}<path d="M18 16q14-14 28 0" stroke="#fff"/><path d="M40 11l6 5-7 3M24 11l-6 5 7 3" stroke="#fff"/>`),
+    how: ['Everybody secretly taps yes or no on 16 quick questions.', 'The phones find something just two or three of you share. Guess who. Then phones go under your chins, and whoever it is grows a beard.', 'Halfway through, everybody writes one of their own. If you\'re ever the only yes, nobody finds out.'] },
+  { id: 'doodle', name: 'Doodle Telephone', bg: '#ef4f8f', on: '#1d2140', line: 'Draw it, guess it, pass it on. Watch it fall apart.', meta: '3 to 10 phones, about 6 minutes',
     ic: ic('<path d="M8 50q10-26 18-10t14-6 16-14" stroke="#ef4f8f" stroke-width="5"/><path d="M40 28l12-20 7 4-12 20-9 5z" fill="#ffc61a"/><path d="M8 10h22v14H18l-6 6v-6H8z" fill="#fff"/>'),
-    how: ['Everyone writes something silly.', 'It gets passed along. You draw what you got, without words.', 'The next person guesses what your drawing is. The one after draws that guess.', 'At the end, turn the pages together and see how wrong it all went.'] },
-  { id: 'fib', name: 'Fib', bg: '#0b7a75', line: 'Strange but true facts with a hole in them. Fill it with a lie people believe.', meta: '3 to 10 phones, about 10 minutes',
+    how: ['Everyone picks something silly and draws it. No words!', 'Your drawing goes to the next person, who guesses what it is.', 'The one after that draws the guess. And so on.', 'At the end, turn the pages together and see how wrong it all went.'] },
+  { id: 'fib', name: 'Fib', bg: '#0b7a75', line: 'What was Dad\'s worst job? He tells the truth, you all make up lies, and everybody hunts for the real one.', meta: '3 to 10 phones, about 2 minutes a person',
     ic: ic(`<circle cx="26" cy="32" r="19" fill="#ffd9b0"/><path d="M38 30l22 3-22 7z" fill="#ffd9b0"/><path d="M20 27v.1M32 27v.1M20 43q6 3 12 0"/><path d="M12 18q12-10 26 0"/>`),
-    how: ['Everybody gets the same true fact with a word missing.', 'Type a fake answer that sounds real.', 'All the fakes get mixed in with the truth. Pick the one you believe.', '2 points for finding the truth, and 1 for every person you fool.'] },
+    how: ['Everybody secretly answers one question about themselves.', 'One person\'s question goes up. Everyone else types a fake answer that sounds like them.', 'The fakes get mixed in with the real one. Pick the one you believe.', '2 points for finding the truth, and 1 for every person your fake fools.', 'Then make them tell the story.'] },
   { id: 'laugh', name: 'Last Laugh', bg: '#d92b34', line: 'One silly prompt. The funniest answer wins the vote.', meta: '3 to 10 phones, about 8 minutes',
     ic: ic('<circle cx="32" cy="32" r="25" fill="#ffc61a"/><path d="M18 24q4-5 8 0M38 24q4-5 8 0"/><path d="M16 34h32q-2 16-16 16t-16-16z" fill="#d92b34"/>'),
     how: ['Everyone answers the same prompt on their own phone.', 'The answers show up with no names.', 'Vote for your favorite. You can\'t pick your own.', 'One point per vote. Then find out who wrote what.'] },
@@ -38,6 +50,10 @@ export const MULTI = [
     ic: ic('<path d="M32 58V38Q32 26 14 14M32 38Q32 26 50 14" stroke-width="7" stroke="#1f6fe0"/><path d="M12 26V11h15M37 11h15v15" stroke-width="5" stroke="#d92b34"/>'),
     how: ['Everybody sees the same bit of local news or a small question.', 'Pick your side in secret.', 'Guess how many people here picked the yellow side.', '2 points if you\'re exactly right, 1 if you\'re one off. Then talk about it.'] },
 ];
+// Cut from the menu on purpose: a few great games beat a pile of okay ones. The code still works.
+const pickFrom = (list, ids) => ids.map((id) => list.find((g) => g.id === id));
+export const ONE = pickFrom(SOLO, ['close', 'sync', 'faker']);
+export const EVERY = pickFrom(MULTI, ['pair', 'fries', 'doodle']);
 export const byId = (id) => [...SOLO, ...MULTI].find((g) => g.id === id);
 
 export const ART = `<svg class="art" viewBox="0 0 620 210" fill="none" stroke="#1d2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Crayon drawing of a lake monster reaching for a plate of fries"><g filter="url(#wob)">

@@ -1,5 +1,5 @@
 import { $, esc, on, leaveScreen, closeSheet, sheet, store } from './ui.js';
-import { SOLO, MULTI, ART, byId } from './games.js';
+import { SOLO, ONE, EVERY, ART, byId } from './games.js';
 import * as solo from './solo.js';
 import { stories } from './news.js';
 import { table, canConnect, newCode } from './party.js';
@@ -11,14 +11,14 @@ let lead = null;
 async function home() {
   const again = store.get('host'), seat = store.get('seat'), recent = (x) => x && Date.now() - x.at < 3 * 36e5;
   $('#app').innerHTML = `<div class="table"><div class="mat">
-    <header class="top"><h1>Placemat</h1><p>Games for the table while the food's coming</p>${ART}
+    <header class="top"><h1>Placemat</h1><p>Games for the table, whether you go way back or just met</p>${ART}
       ${canConnect ? `<form class="join" data-do="join"><input id="cd" name="c" maxlength="4" placeholder="Got a table code?" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Table code"><button class="btn" style="width:auto">Join</button></form>` : ''}
       ${canConnect && recent(again) ? `<button class="btn y" data-do="resume" style="max-width:440px;margin:6px auto 0">Back to your table, ${again.room.code}</button>` : canConnect && recent(seat) ? `<button class="btn y" data-do="rejoin" style="max-width:440px;margin:6px auto 0">Back to table ${esc(seat.code)}</button>` : ''}
     </header>
     <button class="hear" data-do="hear" id="hr" hidden></button>
-    <section class="sec"><h2>One phone, pass it around</h2><p>Nobody else needs to take theirs out.</p><div class="games">${SOLO.map(card).join('')}</div></section>
-    <section class="sec"><h2>Everybody grab your phone</h2><p>One person starts a table. Everyone else scans the code. Nothing to download.</p><div class="games">${MULTI.map(card).join('')}</div>
+    <section class="sec"><h2>Everybody grab your phone</h2><p>One person starts a table. Everyone else scans the code. Nothing to download.</p><div class="games">${EVERY.map(card).join('')}</div>
       <button class="btn" data-do="table" style="margin-top:14px">Start a table</button></section>
+    <section class="sec"><h2>One phone, pass it around</h2><p>Nobody else needs to take theirs out.</p><div class="games">${ONE.map(card).join('')}</div></section>
     <p class="foot" id="ft">Made in Burlington by the Btown Brief.</p></div></div>`;
   on({
     open: (id) => { if (SOLO.some((g) => g.id === id)) location.hash = id; else multi(byId(id)); },
@@ -26,6 +26,7 @@ async function home() {
     join: (f) => { const c = String(f.get('c')).toUpperCase(); if (CODE.test(c)) location.hash = c; else { const i = $('#cd'); i.value = ''; i.placeholder = 'Four letters, like BRKT'; i.focus(); } },
     resume: () => { resume = again.room; location.hash = again.room.code; }, rejoin: () => { location.hash = seat.code; },
   });
+  if (!ONE.some((g) => g.id === 'hear')) return;
   const n = await stories(); const el = $('#hr'); if (!el || !n.list.length) return;
   lead = n.list[Math.floor(Math.random() * n.list.length)];
   el.innerHTML = `<h2>Did you hear?</h2><p>${esc(lead.fact)}</p><p>${esc(lead.ask)}</p><span class="btn">More to talk about</span>`; el.hidden = false;

@@ -12,14 +12,19 @@ export const FOREHEAD = [
   { name: 'Grew up with it', words: L(`Rotary phone | VHS tape | Trapper Keeper | Slinky | Pac-Man | Mixtape | Roller rink | Easy-Bake Oven | Tamagotchi | Dial-up internet | Lunch box | Etch A Sketch | Pogo stick | Saturday morning cartoons | Pay phone | Game Boy | Lite-Brite | Cabbage Patch Kids | Flip phone | Drive-in movie | Lava lamp | Phone book | Polaroid | Beanie Babies | Jukebox | Super Soaker | Station wagon | Record player | Magic 8 Ball | Furby`) },
 ];
 
-export const FAKER = [
-  { name: 'Food', words: L(`Pizza | Pancakes | Lobster | Popcorn | Tacos | Ice cream | Watermelon | Sushi | Mac and cheese | Birthday cake | Bacon | Soup | Corn on the cob | Donut | Hot dog | Nachos | Salad | Cheeseburger`) },
-  { name: 'Places in Vermont', words: L(`Church Street | Lake Champlain | Stowe | A sugarhouse | The farmers market | A ski lift | The airport | The ferry | A covered bridge | A general store | Montpelier | The Champlain Valley Fair | A creemee stand | Camels Hump`) },
-  { name: 'Animals', words: L(`Elephant | Penguin | Cat | Moose | Shark | Horse | Bee | Owl | Snake | Chicken | Dolphin | Bear | Frog | Rabbit | Cow | Monkey`) },
-  { name: 'Jobs', words: L(`Dentist | Firefighter | Teacher | Pilot | Waiter | Farmer | Plumber | Magician | Lifeguard | Hairdresser | Judge | Astronaut | Bus driver | Baker | Vet | Clown`) },
-  { name: 'Around the house', words: L(`Toaster | Couch | Shower | Refrigerator | Vacuum | Pillow | Lawn mower | Mirror | Washing machine | Doorbell | Candle | Remote control | Bathtub | Broom | Clock | Blender`) },
-  { name: 'Things you do', words: L(`Camping | A wedding | Skiing | A road trip | Swimming | Moving house | A haircut | Bowling | A first date | Grocery shopping | Karaoke | Going to the dentist | A birthday party | Fishing | Yoga | Raking leaves`) },
-];
+// 16 to a topic: everyone sees the whole list while they talk, so the faker has something to hide behind.
+export const FAKER = [{"name": "Messy foods", "words": ["Pancakes", "Spaghetti", "Tacos", "Watermelon", "Chicken wings", "Pizza", "Corn on the cob", "Chili", "Ice cream cone", "Cheeseburger", "Nachos", "Chicken noodle soup", "Barbecue ribs", "Waffles", "Hot dog", "Burrito"]},
+  {"name": "Zoo animals", "words": ["Tiger", "Penguin", "Wolf", "Gorilla", "Moose", "Seal", "Panda", "Leopard", "Hippo", "Lion", "Fox", "Polar bear", "Monkey", "Rhino", "Crocodile", "Otter"]},
+  {"name": "Things you wear", "words": ["Sneakers", "Pajamas", "Baseball cap", "Rain boots", "Jeans", "Mittens", "Swimsuit", "Sweater", "Socks", "Dress", "Winter coat", "Slippers", "Scarf", "T-shirt", "Bathrobe", "Snow pants"]},
+  {"name": "At the fair", "words": ["Ferris wheel", "Cotton candy", "Bumper cars", "Ring toss", "Popcorn", "Petting zoo", "Carousel", "Corn dog", "Roller coaster", "Face painting", "Caramel apple", "Bounce house", "Haunted house", "Pony ride", "Giant slide", "Lemonade stand"]},
+  {"name": "Chores", "words": ["Washing dishes", "Making the bed", "Taking out the trash", "Raking leaves", "Folding laundry", "Vacuuming", "Washing the car", "Setting the table", "Pulling weeds", "Walking the dog", "Washing windows", "Mowing the lawn", "Watering plants", "Shoveling snow", "Putting away groceries", "Cleaning out the fridge"]},
+  {"name": "Sweet treats", "words": ["Birthday cake", "Chocolate chip cookie", "Apple pie", "Gummy bears", "Ice cream sandwich", "Brownie", "Lollipop", "Cinnamon roll", "Cupcake", "Jelly beans", "Candy cane", "Milkshake", "Blueberry muffin", "Ice pop", "Banana split", "Marshmallow"]},
+  {"name": "On the road", "words": ["School bus", "Fire truck", "Motorcycle", "Garbage truck", "Taxi", "Dump truck", "Ambulance", "Minivan", "Ice cream truck", "Bicycle", "Police car", "Convertible", "Tow truck", "Pickup truck", "Snowplow", "Limousine"]},
+  {"name": "Beach day", "words": ["Sandcastle", "Beach ball", "Sunscreen", "Seashell", "Flip-flops", "Beach towel", "Crab", "Surfboard", "Seagull", "Beach chair", "Waves", "Cooler", "Goggles", "Starfish", "Kite", "Jellyfish"]},
+  {"name": "Sports", "words": ["Basketball", "Swimming", "Baseball", "Skiing", "Soccer", "Gymnastics", "Bowling", "Ice hockey", "Tennis", "Skateboarding", "Football", "Golf", "Surfing", "Volleyball", "Ice skating", "Karate"]},
+  {"name": "Places you wait", "words": ["Restaurant", "Airport", "Dentist's office", "Bus stop", "Ice cream shop", "Movie theater", "Grocery store", "Barbershop", "Post office", "School cafeteria", "Train station", "Car wash", "Bank", "Amusement park", "Drive-through", "Vet's office"]}];
+// Mystery Faker: one person gets the other word, and nobody knows who.
+export const PAIRS = L(`Pancakes/Waffles|Kite/Balloon|Washer/Dryer|Bagel/Donut|Fire truck/Ambulance|Crayon/Marker|Milkshake/Smoothie|Bat/Owl|Medal/Trophy|Fireworks/Lightning|Muffin/Cupcake|Dolphin/Shark|Tape/Glue|Ferris wheel/Carousel|Hamburger/Hot dog|Lion/Tiger|Baseball/Kickball|Peanut butter/Jelly|Airplane/Helicopter|Chess/Checkers|Potato chips/Pretzels|Duck/Goose|Guitar/Violin|French fries/Onion rings|Bicycle/Scooter|Pillow/Blanket|Taco/Burrito|Jellyfish/Octopus|Backpack/Suitcase|Bacon/Sausage|Swing/Seesaw|Polar bear/Penguin|Pencil/Pen|Tornado/Hurricane|Cake/Pie|Sailboat/Speedboat|Slippers/Socks|Dice/Dominoes|Horse/Donkey|Marshmallow/Cotton candy|Alarm clock/Timer|Soccer/Hockey|Rainbow/Sunset|Train/Race car|Lemonade/Iced tea|Dragon/Dinosaur|Concert/Parade|Frog/Grasshopper|Plate/Bowl|Sun/Moon|Spaghetti/Lasagna|School bus/Taxi|Parrot/Peacock|Mirror/Window|Skiing/Snowboarding|Letter/Postcard|Apple/Pear|Cape/Mask|Flashlight/Lantern|Bowling/Mini golf|Beaver/Otter|Yogurt/Pudding|Photo/Video|Acorn/Pinecone|Ice cream/Snow cone|Elephant/Rhino|Sleepover/Camping|Fork/Spoon|Wolf/Fox|Curtains/Blinds|Cartwheel/Somersault|Strawberry/Raspberry|Bulldozer/Crane|Bee/Butterfly|Boots/Sneakers|Treasure chest/Safe|Fan/Air conditioner|Recess/Gym class|Brownie/Fudge|Birthday/New Year's Eve|Magazine/Newspaper|Broccoli/Cauliflower|Trampoline/Bounce house|Bathtub/Shower|Passport/Ticket|Snail/Worm|Shadow/Reflection|Musical chairs/Freeze dance|Salsa/Guacamole|Button/Zipper|Camera/Binoculars|Hamster/Mouse|Peach/Plum|Surfing/Skateboarding|Couch/Armchair|Movie/TV show|Dishwasher/Sink|Sheep/Goat|Napkin/Tissue|Necklace/Bracelet|Crackers/Popcorn|Candle/Campfire|Doll/Puppet|Honey/Maple syrup|Wagon/Wheelbarrow|Tag/Hide and seek|Gold/Diamond|Broom/Vacuum|Lobster/Shrimp|Raindrop/Snowflake|Roller coaster/Water slide|Grill/Oven|Scissors/Knife|Pajamas/Bathrobe|Tennis/Volleyball|Lunch box/Picnic basket|Hose/Sprinkler|Cocoa/Coffee|Stairs/Ladder|Daisy/Sunflower|Sunglasses/Goggles|Lake/Ocean|Wedding/Birthday party|Dentist/Doctor|Chef/Waiter|Snowman/Scarecrow|Basement/Attic|Elevator/Escalator|Library/Bookstore`).map((x) => x.split('/'));
 
 // Five clues, vague to obvious.
 export const PRESIDENTS = [
@@ -55,13 +60,11 @@ export const PRESIDENTS = [
   ['Joe Biden', 'I love ice cream and aviator sunglasses.', 'I took the train home from work for decades.', 'I became a senator at 30.', 'I was Obama\'s vice president.', 'I dropped out of the 2024 race that summer.'],
 ].map(([who, ...clues]) => ({ who, clues }));
 
-export const DIAL = [
-  ['Bad smell', 'Good smell'], ['Boring', 'Exciting'], ['Kid food', 'Grown-up food'], ['Not a sandwich', 'Definitely a sandwich'], ['Cheap', 'Expensive'], ['Cold', 'Hot'], ['Overrated', 'Underrated'], ['Easy to spell', 'Hard to spell'], ['Not scary', 'Terrifying'], ['Tourist thing', 'Local thing'], ['Bad gift', 'Great gift'], ['Quiet', 'Loud'], ['Useless in a snowstorm', 'Essential in a snowstorm'], ['Bad first date', 'Perfect first date'], ['Not a real job', 'A very real job'], ['Forgettable', 'Unforgettable'], ['Healthy', 'Terrible for you'], ['Bad pizza topping', 'Great pizza topping'], ['Grandma would hate it', 'Grandma would love it'], ['Slow', 'Fast'], ['Bad superpower', 'Amazing superpower'], ['Okay to be late for', 'Never be late for'], ['Sad song', 'Happy song'], ['Soft', 'Hard'], ['Bad pet', 'Good pet'], ['Something you rent', 'Something you own'], ['Not Vermont at all', 'Extremely Vermont'], ['Worst chore', 'Best chore'], ['Needs no skill', 'Needs years of practice'], ['Small talk', 'Deep talk'], ['Messy to eat', 'Neat to eat'], ['Normal thing to collect', 'Weird thing to collect'],
-];
+export const DIAL = L(`Leave it behind/Turn the car around|Let them sleep/Wake everybody up|We'd all agree/We'd argue for hours|Cozy after dark/Creepy after dark|Hope nobody saw/Hope someone filmed it|Not worth the mess/Worth the mess|Funny once/Funnier every time|Keep it miles away/Want it next door|Toss it/Family treasure|Better by myself/Better with company|Let robots do it/Leave it to people|Drive right past/Stop the car!|I'd sleep in/I'd set an alarm|Last seat I'd pick/First seat I'd grab|I'll just watch/Let me try!|A tiny favor/A huge favor|Nobody sings along/Everybody sings along|Probably the wind/I'm checking downstairs|Better from a store/Better homemade|First place they'd look/Last place they'd look|Never again/Make it a tradition|Help yourself/Ask me first|The dog barely blinks/The dog goes wild|Better in pictures/Better in person|One napkin will do/Bring the whole roll|Fair play/That's cheating!|Feels strange/Feels just like home|Just us/Invite the whole neighborhood|Worse in the rain/Better in the rain|Works every time/Takes a miracle|Puts me to sleep/Keeps me wide awake|Terrible backseat snack/Perfect backseat snack|All luck/All skill|Easy to stop halfway/Just five more minutes!|Easy secret to keep/I'd burst by lunch|Worse the next day/Better the next day|I'll keep my distance/Can I pet it?|Ruins a Saturday morning/Makes a Saturday morning|I'd leave the line/I'd wait all day|Boring to watch/Can't look away|One night is plenty/I'd move in|Never goes missing/Always goes missing|Easy to say/Takes guts to say|Hold your nose/Follow that smell!|Fine at the table/Take it outside|Feels like a chore/Feels like play|Terrible place to wait/Perfect place to wait|Goes in a drawer/Goes on the fridge|Sounds true/Sounds made up|No practice needed/I'd practice all week|I'd quit by lunch/Dream job|Off my pizza/On every slice|Hide it from guests/Show every visitor|Terrible family costume/Perfect family costume|Fine to miss/Don't start without me|A little applause/Throw a parade!|Turn it down/Crank it up|Terrible fort material/Perfect fort material|A wave will do/Stop for a chat|Worst field trip/Best field trip ever|Saw it coming/Total surprise|Terrible dog name/Perfect dog name|A quick stop/We'll be here forever|Terrible class pet/Perfect class pet|One is plenty/I'd collect them all|Worst pocket surprise/Best pocket surprise|Terrible birthday breakfast/Perfect birthday breakfast|I'd happily walk/Please drive me|I wouldn't flinch/I'd scream|Ruins a picnic/Makes a picnic|Worst birthday party theme/Best birthday party theme|Skip the photo/Belongs on a postcard|Leave on the beach/Bring home as treasure|Ruins a vacation/Makes a vacation|Won't fool anyone/Perfect disguise|I'd need a hand/I could teach it|Is it over yet?/Already over?`).map((x) => x.split('/'));
 
 export const HOT = L(`Snowman | Library | Spaghetti | Umbrella | Volcano | Cheese | Haircut | Mosquito | Wedding | Elevator | Peanut butter | Scarecrow | Suitcase | Trampoline | Thunder | Sunburn | Mailbox | Dragon | Pajamas | Campfire | Toothpaste | Homework | Parachute | Escalator | Fireworks | Sleeping bag | Lighthouse | Flashlight | Chimney | Sandcastle | Popcorn | Tractor | Magnet | Allergies | Vampire | Garage sale | Traffic jam | Hiccups | Blizzard | Bubble gum | Babysitter | Haunted house | Crossword | Waterfall | Backpack | Canoe | Cactus | Passport | Lawn chair | Snow day | Hammock | Piñata | Seat belt | Magician | Treasure map | Lifeguard | Marshmallow | Earmuffs | Hot tub | Barn | Report card | Tooth fairy | Shadow | Laundry | Tug of war | Quicksand | Birdhouse | Meatball | Karate | Password | Icicle | Jigsaw puzzle | Barefoot | Leftovers | Yard sale | Roller coaster | Whisper | Zipper | Tow truck | Wind chime | Potluck | Rainbow | Ladder | Stapler | Nightmare | Sled | Mustache | Compass`);
 
-export const DOODLE = L(`A moose stuck in a car wash | Grandma winning a wrestling match | A cat driving a school bus | Champ eating a creemee | A very nervous astronaut | Two snowmen on a first date | A dog who works at a bank | A squirrel robbing a bakery | Santa at the beach | A chicken playing the drums | A shark at the dentist | An octopus doing laundry | A bear ordering pancakes | A wizard stuck in traffic | A pig on a chairlift | A ghost who is scared of people | A penguin delivering pizza | A cow jumping on a trampoline | A pirate at the eye doctor | A dinosaur in tiny shoes | Bigfoot taking a selfie | A giraffe in an elevator | A snail winning a race | A robot making soup | A vampire getting a sunburn | A duck in a business meeting | A frog with a fancy hat | A mermaid riding a bike | A bee at a job interview | The world's worst haircut | A baby lifting weights | A hot dog walking a dog | A turtle at the gas station | An alien at a barbecue | A sheep who can't fall asleep | A king stuck in a tree`);
+export const DOODLE = L(`Kite flying a kid | Pizza chasing its missing slice | Cactus hugging a balloon | Baby pushing Dad in a stroller | Snowman peeking out of the fridge | Carrot pulling up a rabbit | Spaghetti pouring out of a faucet | Dog fetching the whole tree | Worm reeling in a fisherman | Cars sleeping in bunk beds | Bowling pins dodging the ball | Zebra painting its own stripes | Birthday cake blowing out its candles | Shark fin circling a sandcastle | Alien waving from a school bus | Tiny car towing a tow truck | Sock running away from the dryer | Grandpa asleep in a wheelbarrow | Ghost stuck in a vacuum cleaner | Banana slipping on a banana peel | Duck floating in a donut | Snail winning a race | Fire truck watering a flower | Twins sharing one pair of pants | Hot dog riding a skateboard | Ant lifting a watermelon | Fish wearing rain boots | Basketball bouncing a kid | Moon stuck in a basketball hoop | Teddy bear hugging a real bear | Sheep halfway through a haircut | Goldfish in a coffee pot | Sled pulling a reindeer | Dog burying a whole pizza | Bus stuck on a seesaw | Dragon sneezing snowflakes | Elephant hiding behind a sunflower | Octopus playing the drums | Cow wedged in a doghouse | Snowman melting in a hot tub | Tornado inside a snow globe | Sheep mowing the lawn | Scarecrow running from a crow | Snow cloud following one kid | Dinosaur stuck in a doorway | Kid walking a rock on a leash | Horse roller skating downhill | Cookie with a tiny front door | Canoe stuck in a treetop | Bicycle with pizza wheels | Snowman doing a cartwheel | Bathtub sliding down the stairs | School bus popping a wheelie | Grandma skateboarding down a hill | Pickle climbing out of its jar | Bed floating out to sea | Skier upside down in a snowbank | Rain cloud holding an umbrella | Bread hiding from a toaster | Cowboy roping the moon | Goldfish gulping down a whale | Mouse chasing a cat | Hockey stick flipping a pancake | Dandelion running from a lawn mower | Rocking chair on skis | Cookie drinking a glass of milk | Cloud taking a shower | Penguin warming up by a fire | Waffle tucked into bed | French fry diving into a milkshake | Frog on a pogo stick | Alarm clock jumping out of bed | Duck paddling a canoe | Chicken pushing a shopping cart | Taco swinging in a hammock | Moose with ornaments on its antlers | Mom surfing on an ironing board | Snowman making a snow angel | Goat eating a straw hat | Dad stuck in a baby swing | Toothbrush painting a fence | Pig scrubbing a rubber duck`);
 
 // q has ____ for the blank. ok = other spellings that count as the truth.
 export const FIBS = [
@@ -177,3 +180,265 @@ export const ANYTIME = [
   { ask: 'What\'s something you changed your mind about?', more: 'Who changed it?', split: 'In an argument you', a: 'Need to win', b: 'Need it to be over' },
   { ask: 'What\'s the best thing you ever found, bought used, or got for free?', more: 'What do you wish you\'d never given away?', split: 'Yard sale', a: 'Pull over', b: 'Keep driving' },
 ];
+
+// Fib: {n} is the person the question is about. Aim for things the rest of the table won't already know.
+export const PEOPLE = L(`What was {n}'s worst haircut like?
+What did {n} want to be at age six?
+What food did {n} hide or feed to the dog?
+What was {n}'s very first job, or first chore?
+What does {n} always forget to pack?
+What did {n} break and never tell anyone about?
+What is {n} secretly scared of?
+What song does {n} sing when nobody's around?
+What's the strangest thing {n} has ever eaten?
+What did {n} get in trouble for at school?
+What was the first thing {n} saved up to buy?
+What would {n} do with a day all alone?
+What's the most lost {n} has ever been?
+What did {n} once believe that turned out to be totally wrong?
+What animal would {n} bring home if nobody could say no?
+What's {n}'s least favorite chore?
+What smell takes {n} right back to being little?
+What did {n} collect as a kid?
+What's the best present {n} ever got?
+What's the worst present {n} ever got?
+What did {n} name a pet, a car, or a stuffed animal?
+What would {n} eat every day if it were allowed?
+What's something {n} can do that would surprise this table?
+What does {n} do when the power goes out?
+What game does {n} always win?
+What's the last thing that made {n} laugh really hard?
+What's hiding in the back of {n}'s closet?
+What was {n}'s favorite hiding spot?
+What's the weirdest dream {n} remembers?
+What would {n} put on a pizza that nobody else would?
+What did {n} do the last time they couldn't sleep?
+What's the longest line {n} ever waited in for?
+What TV show would {n} live inside?
+What word does {n} always spell wrong?
+What was {n}'s worst Halloween costume?
+What did {n} dress up as for the best Halloween ever?
+What does {n} think about in the shower?
+What's the oldest thing {n} still owns?
+What did {n} try once and will never do again?
+What would {n} call their own restaurant?
+What's {n}'s signature dish?
+What did {n} lose that they still think about?
+What's the bravest thing {n} has ever done?
+What was {n}'s best snow day spent doing?
+What snack would {n} never share?
+What did {n} win once?
+What's the silliest thing {n} has cried about?
+What was {n}'s favorite toy?
+What famous person has {n} seen up close, or most wants to?
+What was the first thing {n} learned to cook?
+What's {n}'s most useless talent?
+What nickname has {n} had?
+What would {n} ban from this restaurant?
+What does {n} do that annoys even {n}?
+What's the farthest {n} has ever walked, and to where?
+What did {n} once fall off, into, or out of?
+What rule did {n} break as a kid?
+What's the first movie {n} remembers seeing?
+What place would {n} go back to tomorrow?
+What would {n} buy first with a found hundred dollars?
+What did {n} pretend to like?
+What's the best thing {n} ever found on the ground?
+What's {n}'s go-to dance move called?
+What was {n} doing the last time they were really late?
+What job would {n} be terrible at?
+What job would {n} secretly love?
+What does {n} order when nobody's looking?
+What was the best sandwich of {n}'s life?
+What would {n} grab from the kitchen at midnight?
+What noise drives {n} up the wall?
+What did {n} do on the best birthday ever?
+What would {n} teach if they had to teach a class tomorrow?`);
+
+// You Two: each one finishes "Have you ever...". After > is what the matched people get asked.
+export const EVER = L(`been in a parade
+been stuck in an elevator
+met somebody famous
+won a contest
+broken a bone doing something dumb
+been on TV
+milked a cow
+fallen asleep at a movie theater
+fallen through ice, or into a lake by accident
+eaten a bug
+gone to the wrong wedding, party or classroom
+been chased by an animal
+driven a tractor
+lived in another country
+ridden a horse
+been locked out in socks or pajamas
+sung karaoke in front of strangers
+found money on the ground and still remember it
+been in a play
+tried a do-it-yourself haircut
+gotten lost in the woods
+slept in a car
+worked in a restaurant
+had a pet that wasn't a cat or dog
+eaten breakfast for dinner this week
+texted the wrong person
+caught a fish
+jumped off something high into water
+seen a shooting star
+kept a houseplant alive for five years
+been up in a hot air balloon or a helicopter
+worn two different shoes by mistake
+finished a thousand-piece puzzle
+built a treehouse or a serious blanket fort
+cried at a commercial
+laughed a drink right out the nose
+learned an instrument and then quit
+pulled an all-nighter
+seen a bear in real life
+met a neighbor by breaking or losing something
+gone swimming in the ocean at night
+had a nickname that stuck
+read the same book three times
+walked into a glass door
+been to a drive-in movie
+eaten pizza for breakfast this month
+written a letter by hand this year
+pretended to recognize somebody
+been to more than five states
+taken a train overnight
+ordered something online by mistake
+won something at a fair
+been to a family reunion with matching shirts
+had a lemonade stand
+gotten a splinter this year
+danced in a kitchen this week
+grown a vegetable and eaten it
+had a teacher you still think about
+ridden a motorcycle, scooter or snowmobile
+been chased by a goose
+been picked from the crowd to go onstage
+climbed through a window after getting locked out
+met someone famous without recognizing them
+gotten the same gift twice in one day
+gotten a couch stuck in a doorway
+given a cat a bath
+found a stranger's note in a book
+been mistaken for a store clerk
+tipped over in a canoe or kayak
+lost part of a picnic to a wild animal
+gone home in the wrong coat
+started a blender with the lid off
+put on a show for the neighbors
+used a trash bag as a raincoat
+helped get a bird out of a building
+slept in a leaky tent
+hidden a treat too well to find it again
+helped a turtle cross a road
+gotten into the wrong car by mistake
+been in a store when the power went out
+chatted with a stranger who called the wrong number
+played an animal onstage
+shared an umbrella with a stranger
+had a cat bring a live animal indoors
+slept through a stop on a bus or train
+pulled a doorknob off by accident
+stayed hidden after hide-and-seek ended
+chased a runaway shopping cart
+won a prize in a costume contest
+tried to dig a hole through the Earth
+run into someone from home in another state
+glued a project to the table by mistake
+won a prize by guessing a number
+gotten a ball off a roof
+mooed at cows from a car
+mixed up salt and sugar while cooking
+matched outfits with a friend by accident
+been mistaken for a relative on the phone
+helped push a car out of the snow
+called a radio station to ask for a song
+dug through the trash to get something back
+taken a drain apart to get something back
+had a bird land on them
+made up a voice for someone else's pet
+gotten ready for school or work on a day off
+sung the wrong words to a song for years
+won a stuffed animal from a claw machine
+given a snowman a name
+made popcorn that pushed the lid off the pot`).map((t) => ({ t }));
+export const EVER_LOCAL = L(`eaten at Vermont Pub & Brewery before it closed>What should go in there now?
+been to Kountry Kart Deli after midnight>What did you order?
+sat at the Venetian Soda Lounge before it closed>What place did you not visit enough before it was gone?
+skied or ridden at Bolton Valley>Who taught you, or tried to?
+been glad the snow held off until December 16 this year>When did it stop feeling right?
+gotten a car stuck in snow or mud>Who got you out?
+jumped in Lake Champlain when it was way too cold>Whose idea was it?
+looked for Champ, even a little>What would you do if you saw it?
+watched the 2024 eclipse from around here>Who were you with?
+eaten a creemee in the winter>What flavor, and why?
+hit every light on Shelburne Road>What's your secret shortcut?
+been stopped by cows, turkeys or a moose in the road>Who won?
+moved to Vermont in the last five years>What still surprises you about it?
+been to a town meeting>What was everybody fired up about?
+gone sugaring, or eaten sugar on snow>Pickle or no pickle?
+seen the Circus Smirkus kids perform>What would your act be?
+lost a shoe in Vermont mud>How deep did it go?
+climbed a Vermont peak and seen nothing but fog>Was it still worth it?
+sung along with a musician on Church Street>What was the song?
+gone into Lake Champlain fully dressed>On purpose?
+gone looking for a moose in Vermont>Did the moose show up?
+run into an old friend on Church Street>Who was it?
+ridden the bike ferry on the Colchester Causeway>What's your favorite ride around here?
+raced to the waterfront to see the sunset>Did you make it?`).map((x) => { const [t, ask] = x.split('>'); return { t, ask }; });
+
+// In Sync: pairs with a few good links, so somebody matches early.
+export const SEEDS = L(`cow/breakfast|snow/vacation|grandma/kitchen|night/animal|summer/dessert|kid/morning|water/scary|wheels/winter|birthday/fire|sky/kid|farm/clothes|dog/bath|beach/lunch|music/car|tree/breakfast|cold/drink|school/lunch|cat/nighttime|rain/feet|movie/snack|wedding/food|old/toy|yellow/fruit|fast/animal|sleep/outside|holiday/bird|hot/sand|nose/red|round/sports|sticky/kid|loud/baby|green/vegetable|tall/animal|pirate/bird|cheese/round|mountain/fun|bread/toast|doctor/scary|garden/orange|ocean/big`).map((x) => x.split('/'));
+export const MENU = L(`Fries | Pancakes | Soup | Nachos | Meatloaf | Pickles | Beans | Lobster | Waffles | Onion rings | Grilled cheese | Pie | Coleslaw | Tacos | Wings | A single olive | Mac and cheese | The big salad | Mystery special | Extra gravy`);
+
+// Close Enough: where|question|answer|then ask. Each number was checked against its source page on 2026-12-31.
+export const NUMS = `L|In Post Mills in 2016, how many feet did a grape fall from a balloon into Brent Fraser's mouth?|101|What's the best catch you've ever made?
+L|In 1952, how many dollars was the winning bid for Lake Champlain's Colchester Reef Lighthouse?|50|What would you keep at the top of your own lighthouse?
+L|How many drawers high was Burlington's giant filing cabinet when Bren Alvarez built it in 2002?|38|What's the oddest thing in your junk drawer?
+L|How many inches of snow fell in Burlington on Halloween in 1993?|9|What costume could you wear over a snowsuit?
+L|In 1955, how many days did it take to move a steamboat two miles overland to Shelburne Museum?|62|What's the biggest thing you've ever helped move?
+L|How many fortune cookie slips were in Kris Duke's record collection in Bolton Valley in 2019?|4350|What would you love to read inside your next fortune cookie?
+L|How many pounds did the winning pumpkin weigh at Sam Mazza's farm in Colchester in 2025?|1814|What would you carve into a pumpkin that big?
+L|How many feet long was Vermontasaurus, the wooden dinosaur built at Post Mills Airport in 2010?|122|What would you build out of a mountain of scrap wood?
+L|How many feet deep is Lake Champlain's deepest spot, between Charlotte and Essex?|400|What would you hope to spot from a little submarine?
+L|When Burlington's first Ben & Jerry's opened in 1978, how many cents did a cone cost, including tax?|45|What's the strangest ice cream flavor you've tried?
+L|How many people lived in the entire town of Granby, Vermont, in the 2020 census?|81|Where do you usually bump into people you know?
+L|How many tiny figures were carved by hand for Shelburne Museum's Arnold Circus Parade between 1925 and 1955?|4000|What trick would you perform in a circus?
+L|How many Cadillacs rolled through the record parade at the Orleans County Fair in Barton in 2011?|298|How would you decorate a car for a parade?
+L|How many feet long is the underground tunnel in Danville's Great Vermont Corn Maze?|32|What's your trick for finding your way through a maze?
+L|On Hot Dog Hysteria nights in 2024, how many cents bought a hot dog at Burlington's Centennial Field?|25|What goes on your perfect hot dog?
+L|How many miles of public dirt roads did Vermont have in 2023?|8550|What's the bumpiest ride you've ever taken?
+L|How many gallons of maple syrup did Shelburne Farms make in 2024?|1165|What's the most unusual thing you've put syrup on?
+L|How many feet wide is the gap the bike ferry crosses on the Colchester Causeway?|200|Where would you put a shortcut on a route you take often?
+L|How many cents did a movie ticket cost when Burlington's Majestic Theater opened in 1912?|5|Which movie could you happily watch twice in a row?
+L|In 1919, Cabot Creamery's founders pitched in firewood and how many dollars per cow?|5|What would you make with a bucket of fresh milk?
+L|How many miles does Vermont's Long Trail stretch from Massachusetts to Canada?|272|What snack would you save for the last mile?
+L|How many granite stones form the circle of Burlington's Earth Clock at Oakledge Park?|14|Where's your favorite spot to watch the sun go down?
+L|Counting concertgoers, how many people went to the Champlain Valley Fair in 2026?|118656|Which fair food would you follow your nose to find?
+L|According to Burton's first employee, how many snowboards did the Londonderry crew make in 1978?|300|What design would you paint on a snowboard?
+L|How many miles of shoreline does Lake Champlain have?|587|What's the best thing you've found on a beach?
+L|How many dollars did it cost to build the Cornish-Windsor Covered Bridge in 1866?|9000|What two places would you connect with a secret bridge?
+L|How many runners finished the full marathon solo at Burlington's first Vermont City Marathon in 1989?|414|What would you put on a sign to cheer someone on?
+G|How many times did Kurt Steiner's stone skip across the water in a single throw in 2013?|88|What kind of rock makes you stop and pick it up?
+G|In 2025, how many scoops of ice cream did Gökhan Şahin balance on one cone?|132|Which two flavors would you stack together?
+G|How many miles per hour did a motorized toilet with a working flush reach in 2018?|70.5|What else in your house would you put wheels on?
+G|How many tennis balls did Finley the golden retriever hold in his mouth at once in 2020?|6|What's the funniest thing you've seen a dog carry?
+G|How many different rubber ducks were in Charlotte Lee's collection in November 2026?|12209|What would you collect if you had a whole room to fill?
+G|In 2017, how many socks did Pavol Durdik pull onto one foot in 30 seconds?|28|Where do you think all the missing socks go?
+G|How many spoons did Dalibor Jablanovic balance on his face at once in 2013?|31|What's the silliest thing you can balance on your head?
+G|How many times did Dalton Meyer clap his hands in one minute in 2022?|1140|What's the last thing that made you clap?
+G|How many feet across was Matt Funk and Lee Burgess's giant whoopee cushion in 2017?|25|What sound always makes you laugh?
+G|How many pancakes did a Sydney restaurant pile into one record-breaking stack in 2025?|230|What would you hide halfway down a stack of pancakes?
+G|How many bones are in a giraffe's neck?|7|What would you reach for if you were as tall as a giraffe?
+G|How many seconds did NASA's little helicopter stay airborne on its first flight on Mars in 2021?|39.1|What would you name a helicopter you sent to Mars?
+G|How many hula hoops did Marawa Ibrahim spin at once in 2015?|200|What's a trick you practiced until you finally got it?
+G|How many hours did it take to roll out the world's longest noodle in 2017?|17|Do you twirl, slurp or cut your noodles?
+G|In 2017, how many people dressed as penguins for a world record at Youngstown State University?|972|What costume would you love to wear with friends?
+G|How many basketball dunks did Zac the parrot make in one minute in 2011?|22|Which animal would you pick first for your basketball team?
+G|How many pounds did Chris Kent's record watermelon weigh in 2013?|350.5|How would you get a watermelon that big to a picnic?
+G|In 1993, how many seconds did a record-setting pair take to make a bed, pillowcase and all?|14|Which chore would you turn into a race?
+G|How many stitches hold the cover of a regulation baseball together?|108|What have you made or fixed with your own hands?
+G|How many centimeters wide was the gap Truffles the guinea pig jumped across in April 2012?|48|Do you jump over puddles or right into them?`.split('\n').map((x) => { const [at, q, a, ask] = x.split('|'); return { at, q, a: +a, ask }; });
