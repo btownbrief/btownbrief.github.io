@@ -633,3 +633,16 @@ Fireworks>July,boom,sky,sparkler
 Leftovers>fridge,Thanksgiving,microwave,container
 Traffic>cars,jam,light,honk
 Haircut>barber,short,bangs,Samson`.split('\n').map((x) => { const [w, c] = x.split('>'); return { w, c: c.split(',') }; });
+
+// More One Clue words, tried out with eight writers each. No practice clues, so real tables only.
+WORDS.push(...`Snow|Mud|Court|Apple|Pumpkin|Sun|Picnic|Roof|Leaf|Tent|Ice|Chocolate|Toy|Fire|Moon|Balloon|Pizza|Elephant|Dog|Sand|Snake|Pillow|Fork|Hand|Pencil|Star|Heart|Shell|Fan|Key|Arm|Window|Cloud|Towel|Leg|Chair|Ball|Drum|Piano|Camera|Dinosaur|Banana|Train|Head|Ear|Egg|Cheese|Corn|Bear|Goldfish|Hat|Eye|Match|Rice|Cap|Mask|Pin|Pool|Roll|Triangle|Dock|Snowplow|Flock|Market|Skating|Float|Cucumber|Stairs|Carol|Marshmallow|Trail|Hose|Yarn|Backpack|Helmet|Fountain|Globe|Magnet|Rake|Escalator|Microscope|Satellite|Port|Dam|Apron|Bulldozer|Crane|Parachute|Oven|Pan|Ticket|Pepper|Coin|Mint|Marble|Button|Sponge|Vacuum|Iron|Microwave|Tea|Needle|Microphone|Mustard|Olive|Television|Screen|Coconut|Cinnamon|Ginger|Plug|Wall|Pump|Hood|Screw|Nail|Deck|Drill|Mop|Paint|Pineapple|Frost|Knot|Current|Bank|Spring|Fall|Pitch|Draft|Press|Log|Pottery|Tower|Film|Meter|Deposit|Canal|Spark|Envelope|Light|Beam|Echo|Rubber|Lace|Stamp|Branch|Root|Spot|Check|Patch|Cross|Board|Frame|Costume|Ink|Gum|Jigsaw|Cork|Club|Change|Seal|Bow|Bolt|Bat|Fortune|Wish|Dream|Date|Ring|Bowl|Wing|Balance|Web|Sunflower|Curl|Eclipse|Chest|Cell|Constellation|Crater|Plastic|Spell|Grain|Palm`.split('|').map((w) => ({ w })));
+
+// Words with a true line of local news shown after the reveal, until it's old. Sources: UVM, WAMC, Seven Days, Btown Brief (December 2026). The last part is what pretend friends write.
+export const WORD_NEWS = `Snow|2027-03-31|Burlington went all the way to December 16 without any real snow this winter. That's the latest on record.|shovel,flake,white,sled
+Skating|2027-03-15|Burlington's new waterfront rink isn't real ice. It's been too warm.|rink,blades,Olympics,falling
+Cucumber|2027-04-30|A cucumber dish at Fancy's, in the Old North End, made the New York Times list of best dishes in America.|pickle,salad,spa,green
+Stairs|2027-02-28|Four college student EMTs delivered a baby in a Winooski stairwell this December. It was the first delivery for all four.|climb,steps,railing,elevator
+Microphone|2027-04-30|There's a new 35-seat comedy room in a basement on Main Street in Burlington.|karaoke,singer,loud,podcast
+Pencil|2027-04-30|A storage room at the Soda Plant in Burlington is now a studio where anybody can make a zine.|eraser,yellow,school,sharpen
+Toy|2027-02-28|UVM students rewired store-bought toys this month so kids with disabilities can work them with any part of the body.|Lego,Christmas,kid,play`.split('\n').map((x) => { const [w, until, t, c] = x.split('|'); return { w, until, t, c: c.split(',') }; });
+WORD_NEWS.forEach((n) => { const x = WORDS.find((y) => y.w === n.w); if (x) x.c ??= n.c; else WORDS.push({ w: n.w, c: n.c }); });

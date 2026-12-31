@@ -28,6 +28,7 @@ function hostTable(room, me, show, pretend, stepDown) {
   let n = Date.now() % 1e6, sig = '', saved = '', sv = Date.now(), pack = '', net = null, done = false; const seen = {}, last = {};
   const fresh = () => room.players.forEach((p) => { seen[p.id] = Date.now(); }); fresh();
   const say = (m) => net?.send({ ...m, h: me, ep: room.ep });
+  if (pretend) room.practice = true;
   const pals = pretend ? makePals(room, (id, v) => { G.submit(room, id, v); push(); }) : null;
   const isOn = (id) => id === me || pals?.ids.includes(id) || Date.now() - (seen[id] || 0) < 20000;
   const view = (id) => G.viewFor(room, id, isOn);
@@ -213,8 +214,8 @@ tap() {
       return `<p class="lead">Word ${V.round + 1} of ${V.rounds}${V.round ? `. You've got ${V.solved} so far` : ''}</p><h2>Who wants to guess this one?</h2><p class="lead">Everybody else secretly writes a one-word clue. If two clues match, they both vanish.</p><div class="mid"></div><button class="btn y big2" data-do="mv" data-v="me">${V.been ? 'I\'ll guess again' : 'I\'ll guess'}</button><button class="link" data-do="mv" data-v="any">Pick somebody for us</button>`;
     },
     clues() {
-      const f = (i) => `<input class="field" id="c${i}" maxlength="24" placeholder="${V.each > 1 ? (i ? 'And another' : 'One word') : 'One word'}" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="${i + 1 < V.each ? 'next' : 'send'}" aria-label="Clue ${i + 1}">`;
-      return `<p class="lead">Get ${nm(V.guesser)} to say</p><p class="big pop">${esc(V.word)}</p><p class="lead">${V.each > 1 ? 'Give two clues, one word each.' : 'Give one word.'} Too obvious and somebody else writes it too, and both vanish. Keep your screen away from ${nm(V.guesser)}.</p><form class="stack" data-do="sendclue">${Array.from({ length: V.each }, (_, i) => f(i)).join('')}<p class="err" id="er" role="alert" hidden></p><button class="btn y" id="sd">Send it</button></form><div class="two"><button class="link" data-do="noclue">No clue from me</button>${V.swap ? '<button class="link" data-do="mv" data-v="swap">Different word</button>' : ''}</div>`;
+      const f = (i) => `<input class="field" id="c${i}" maxlength="24" placeholder="${V.each > 1 ? (i ? 'Another, if you want' : 'One word') : 'One word'}" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="${i + 1 < V.each ? 'next' : 'send'}" aria-label="Clue ${i + 1}">`;
+      return `<p class="lead">Get ${nm(V.guesser)} to say</p><p class="big pop">${esc(V.word)}</p><p class="lead">${V.each > 1 ? 'Give one or two clues, one word each.' : 'Give one word.'} Too obvious and somebody else writes it too, and both vanish. Keep your screen away from ${nm(V.guesser)}.</p><form class="stack" data-do="sendclue">${Array.from({ length: V.each }, (_, i) => f(i)).join('')}<p class="err" id="er" role="alert" hidden></p><button class="btn y" id="sd">Send it</button></form><div class="two"><button class="link" data-do="noclue">No clue from me</button>${V.swap ? '<button class="link" data-do="mv" data-v="swap">Different word</button>' : ''}</div>`;
     },
     say() {
       const c = `<div class="clueset">${V.keep.map((t) => `<b class="pop">${esc(t)}</b>`).join('')}</div>`, gone = V.mine ? V.lost : V.lost.length;
@@ -248,7 +249,7 @@ tap() {
       const foot = `<div class="mid"></div>${hostBtn(V.round < V.rounds - 1 ? 'Next round' : 'Final scores', 'next')}`;
       if (V.kind === 'clue') {
         const none = !V.keep?.length;
-        return `<p class="lead">${none ? (V.lost.length ? 'You all think alike. Every clue vanished!' : 'Nobody had a clue.') : V.ok ? `${nm(V.guesser)} got it!` : 'So close. The word was'}</p><p class="big pop">${esc(V.word)}</p>${V.lost.length ? `<p class="lead"><b>Great minds.</b> These vanished:</p><div class="clueset">${V.lost.map((x) => `<s>${esc(x.t)}<small>×${x.n}</small></s>`).join('')}</div>` : ''}${none ? '' : `<p class="lead">These got through:</p><div class="clueset">${V.keep.map((t) => `<b>${esc(t)}</b>`).join('')}</div><p class="lead">Who wrote the weird one? Explain yourself.</p>`}<div class="mid"></div>${hostBtn(V.round < V.rounds - 1 ? 'Next word' : 'How did we do?', 'next')}`;
+        return `<p class="lead">${none ? (V.lost.length ? 'You all think alike. Every clue vanished!' : 'Nobody had a clue.') : V.ok ? `${nm(V.guesser)} got it!` : 'So close. The word was'}</p><p class="big pop">${esc(V.word)}</p>${V.lost.length ? `<p class="lead"><b>Great minds.</b> These vanished:</p><div class="clueset">${V.lost.map((x) => `<s>${esc(x.t)}<small>×${x.n}</small></s>`).join('')}</div>` : ''}${none ? '' : `<p class="lead">These got through:</p><div class="clueset">${V.keep.map((t) => `<b>${esc(t)}</b>`).join('')}</div><p class="lead">Who wrote the weird one? Explain yourself.</p>`}${V.news ? `<p class="paper lead"><span><b>True story.</b> ${esc(V.news)}</span></p>` : ''}<div class="mid"></div>${hostBtn(V.round < V.rounds - 1 ? 'Next word' : 'How did we do?', 'next')}`;
       }
       if (V.kind === 'fries') {
         const got = V.dishes.map((d, i) => ({ d, by: Object.entries(V.last).filter(([, x]) => x === i).map(([id]) => nm(id)) })), miss = got.filter((x) => !x.by.length), most = got.slice().sort((a, b) => b.by.length - a.by.length)[0];

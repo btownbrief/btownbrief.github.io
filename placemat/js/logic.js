@@ -1,6 +1,6 @@
 // The rules for the everyone's-phones games. Pure: no screen, no network, no clock.
 // One phone (the host) holds the room and runs act(); everyone else gets viewFor().
-import { DOODLE, PEOPLE, LAUGHS, LIKELY, EVER, EVER_LOCAL, MENU, WORDS, BACKTHEN, ANYTIME } from './decks.js';
+import { DOODLE, PEOPLE, LAUGHS, LIKELY, EVER, EVER_LOCAL, MENU, WORDS, WORD_NEWS, BACKTHEN, ANYTIME } from './decks.js';
 
 export const MAX_PLAYERS = 10;
 export const PARTY = {
@@ -187,14 +187,19 @@ export function submit(r, id, v, rnd = Math.random) {
 
 /* One Clue: somebody volunteers to guess, everyone else writes one word, matching clues vanish. */
 const same = (t) => { const k = String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); return k.length > 3 ? k.replace(/s$/, '') : k; };
-const cluesEach = (r) => (live(r).length < 5 ? 2 : 1);
+const cluesEach = (r) => (live(r).length < 7 ? 2 : 1);
+const news = (w) => WORD_NEWS.find((n) => n.w === w && new Date().toISOString().slice(0, 10) <= n.until);
+function clueWord(r, rnd) { // once a game, a word with something from the local news behind it, if there's one this table hasn't had
+  const had = (r.used.words ??= []); let list = WORDS.filter((x) => (x.c || !r.practice) && !had.includes(x.w)); if (!list.length) { had.length = 0; list = WORDS.filter((x) => x.c || !r.practice); }
+  const n = r.g.round === 1 ? list.filter((x) => news(x.w)) : list.filter((x) => !news(x.w)), w = shuffle(n.length ? n : list, rnd)[0].w; had.push(w); return w;
+}
 function clueMove(r, id, v, rnd) { // true when it was one of this game's own moves
   const g = r.g;
   if (r.phase === 'call') {
     const l = live(r), left = l.filter((x) => !g.been.includes(x)); if (v !== 'me' && v !== 'any') return false;
-    g.guesser = v === 'me' ? id : shuffle(left.length ? left : l, rnd)[0]; g.been.push(g.guesser); g.word = deal(r, 'word', WORDS, 1, rnd)[0].w; g.in = { [g.guesser]: [] }; g.keep = g.lost = null; r.phase = 'clues'; return true;
+    g.guesser = v === 'me' ? id : shuffle(left.length ? left : l, rnd)[0]; g.been.push(g.guesser); g.word = clueWord(r, rnd); g.in = { [g.guesser]: [] }; g.keep = g.lost = null; r.phase = 'clues'; return true;
   }
-  if (r.phase === 'clues' && v === 'swap' && id !== g.guesser) { if (Object.keys(g.in).length === 1) { g.word = deal(r, 'word', WORDS, 1, rnd)[0].w; g.tries++; } return true; }
+  if (r.phase === 'clues' && v === 'swap' && id !== g.guesser) { if (Object.keys(g.in).length === 1) { g.word = clueWord(r, rnd); g.tries++; } return true; }
   if (r.phase === 'say' && (v === 'yes' || v === 'no') && id !== g.guesser) { g.ok = v === 'yes'; if (g.ok) g.solved++; r.phase = 'result'; return true; }
   return false;
 }
@@ -349,7 +354,7 @@ export function viewFor(r, id, on = () => true) {
     const me = g.guesser === id && ['clues', 'say'].includes(r.phase); v.guesser = g.guesser; v.solved = g.solved; v.been = g.been.includes(id);
     if (r.phase === 'call' || r.phase === 'final') return v;
     v.mine = g.guesser === id; if (!me) v.word = g.word; // the guesser's phone never gets the word early
-    if (r.phase === 'clues') { v.each = cluesEach(r); v.swap = Object.keys(g.in).length === 1; } else { v.keep = g.keep; v.lost = me ? g.lost.length : g.lost; v.ok = g.ok; }
+    if (r.phase === 'clues') { v.each = cluesEach(r); v.swap = Object.keys(g.in).length === 1; } else { v.keep = g.keep; v.lost = me ? g.lost.length : g.lost; v.ok = g.ok; if (r.phase === 'result') v.news = news(g.word)?.t; }
     return v;
   }
   if (r.kind === 'pair') {
