@@ -1,8 +1,9 @@
 // The table map: tap where everybody's sitting, then spin. Games borrow it with pickSomebody().
-import { $, esc, on, onLeave, screen, sheet, closeSheet, store, how, buzz, draw, CRAYON } from './ui.js';
+import { $, esc, on, onLeave, screen, sheet, closeSheet, store, how, buzz, draw, stayAwake, sleepOk, CRAYON } from './ui.js';
 import * as D from './decks.js';
 import { byId } from './games.js';
 import * as S from './spin.js';
+import * as F from './grab.js';
 
 const COLOR = ['Red', 'Blue', 'Green', 'Orange', 'Purple', 'Pink', 'Teal', 'Brown', 'Gold', 'Navy'], MAX = 10;
 const load = () => { const t = store.get('table-map', null); return t && Array.isArray(t.seats) ? t : { seats: [], st: {}, how: 'any' }; };
@@ -158,4 +159,50 @@ export function spin() {
     show();
   };
   if (T.seats.length < 2) setup(g, a, menu); else menu();
+}
+
+/* ---------- Grab and Go ---------- */
+export function grab() {
+  const g = byId('grab'), BEAT = 4000, a = { quit: () => { location.hash = ''; }, how: () => { pause(); how(g); } };
+  let n = 0, bank = {}, run = null, clock = null, due = 0, left = 0, live = false; stayAwake();
+  const stop = () => { clearTimeout(clock); clock = null; };
+  const hide = () => { if (document.visibilityState !== 'visible') pause(); }; document.addEventListener('visibilitychange', hide);
+  onLeave(() => { stop(); sleepOk(); document.removeEventListener('visibilitychange', hide); });
+  const map = (mid) => `<div class="tmap grab" id="tm"><div class="top2"></div><div class="mid2" id="md">${mid}</div>${T.seats.map((s) => { const inn = run?.in.includes(s.id), lost = run?.lost?.includes(s.id); return `<button class="dot ${run && !inn ? 'gone' : ''} ${lost ? 'lost' : ''}" data-id="${s.id}" style="${pos(s.a, 41)};--c:${CRAYON[s.c]}" aria-label="${esc(label(s))}, ${bank[s.id] || 0} saved${inn ? `, holding ${run.hold[s.id]}` : ''}"><b>${run && inn && !run.over ? run.hold[s.id] : bank[s.id] || 0}</b><small>${esc(s.n.slice(0, 7) || (run && inn && !run.over ? 'holding' : 'saved'))}</small></button>`; }).join('')}</div>`;
+  const seen = () => `<div class="chips seen">${run.seen.length ? run.seen.map((t) => `<span class="chip">${F.THIEF[t][0]} One more ${F.THIEF[t][1] === 'ants' ? 'round of ants' : F.THIEF[t][1]} and it's over</span>`).join('') : '<span class="lead">No thieves yet.</span>'}</div>`;
+  const face = () => { const c = run.card; return c > 0 ? `<i>🍟</i><b>+${run.each}</b><small>each</small>` : `<i>${F.THIEF[-1 - c][0]}</i><small>${run.bust ? 'Again!' : 'Uh-oh'}</small>`; };
+  const wait = (ms) => { stop(); left = ms; due = Date.now() + ms; clock = setTimeout(step, ms); };
+  const step = () => { live = false; F.flip(run); buzz(run.bust ? [300, 100, 300] : run.card > 0 ? 30 : [60, 60, 60]); if (run.over) return over(); draw1(); wait(BEAT); };
+  const draw1 = () => {
+    live = true;
+    screen(g, `<p class="lead">Run ${n + 1} of ${F.RUNS}. Tap your spot to run off with your fries.</p>${map(face())}<div class="fuse"><i style="animation-duration:${BEAT}ms"></i></div>${seen()}<div class="mid"></div><button class="link" data-do="pause">Pause</button>`);
+    on({ ...a, pause }); tapOut();
+  };
+  const tapOut = () => { document.querySelectorAll('#tm .dot').forEach((el) => { el.onpointerdown = (e) => { e.preventDefault(); out(el); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); out(el); } }; }); };
+  const out = (el) => { // fast and in place, so several people can grab at the same moment
+    if (!live || !F.leaveRun(run, el.dataset.id, bank)) return; buzz(50); el.classList.add('gone'); $('b', el).textContent = bank[el.dataset.id]; if (run.over) { stop(); live = false; clock = setTimeout(over, 700); }
+  };
+  function pause() {
+    if (!live || !clock) return; stop(); live = false; left = Math.max(800, due - Date.now());
+    $('.fuse i')?.style.setProperty('animation-play-state', 'paused'); const b = $('[data-do=pause]'); if (b) { b.dataset.do = 'on'; b.className = 'btn y'; b.textContent = 'Keep going'; }
+    on({ ...a, on: () => { draw1(); const f = $('.fuse i'); if (f) f.style.animationDelay = `-${BEAT - left}ms`; wait(left); } });
+  }
+  const over = () => {
+    stop(); live = false; n++; const last = n >= F.RUNS, t = run.bust ? F.THIEF[-1 - run.card] : null, w = run.lost || [];
+    const msg = run.bust ? `${t[0]} ${t[1] === 'ants' ? 'More ants' : `Another ${t[1]}`}! ${w.length === T.seats.length ? 'Nobody got out.' : `${w.map((i) => esc(label(by(i)))).join(', ')} lost everything.`}` : 'Everybody got away with it.';
+    if (last) return end(msg);
+    screen(g, `<h2 class="pop">${msg}</h2>${map(run.bust ? `<i>${t[0]}</i>` : '<i>🍟</i>')}<p class="lead ctr">Fries you've saved. ${F.RUNS - n} ${F.RUNS - n === 1 ? 'run' : 'runs'} left.</p><div class="mid"></div><button class="btn y" data-do="go">Everybody back in</button>`); on({ ...a, go: begin });
+  };
+  const end = (msg) => {
+    const l = [...T.seats].sort((x, y) => (bank[y.id] || 0) - (bank[x.id] || 0)), top = bank[l[0].id] || 0, w = l.filter((s) => (bank[s.id] || 0) === top);
+    screen(g, `<p class="lead">${msg}</p><h2 class="pop">${top ? `${w.map((s) => esc(label(s))).join(' and ')} ${w.length > 1 ? 'tie' : 'wins'} with ${top} fries!` : 'Zero fries. The thieves win.'}</h2><div class="score">${l.map((s) => `<div><i style="--c:${CRAYON[s.c]}"></i>${esc(label(s))}<em>${bank[s.id] || 0}</em></div>`).join('')}</div><div class="mid"></div><button class="btn y" data-do="again">One more game</button><button class="link" data-do="edit">Add or move people</button>`);
+    on({ ...a, again: fresh, edit: () => setup(g, a, fresh) });
+  };
+  const begin = () => { run = F.newRun(T.seats.map((s) => s.id)); step(); };
+  const fresh = () => {
+    n = 0; bank = {}; run = null;
+    screen(g, `<h2>Phone in the middle</h2>${map('<i>🍟</i>')}<p class="lead">Fries keep coming, split between whoever's still in. Tap your spot to run off with yours. Same thief twice? Whoever's still in loses theirs.</p><div class="mid"></div><button class="btn y" data-do="go">Start the fries</button><button class="link" data-do="edit">Add or move people</button>`);
+    on({ ...a, go: begin, edit: () => setup(g, a, fresh) });
+  };
+  if (T.seats.length < 2) setup(g, a, fresh); else fresh();
 }

@@ -4,7 +4,7 @@ import * as D from './decks.js';
 import { byId } from './games.js';
 import { stories, DECKS } from './news.js';
 import { pickSomebody, seatNames, seatNamed } from './seats.js';
-export { spin } from './seats.js';
+export { spin, grab } from './seats.js';
 
 const home = () => { location.hash = ''; };
 const base = (g, a) => on({ quit: home, how: () => how(g), ...a });
@@ -159,7 +159,7 @@ export function close() {
     ask();
     const choose = (boss) => {
       list.sort((a, b) => a - b);
-      screen(g, `<h2>Whose number is closest?</h2><p class="lead">${esc(it.q)}</p><p class="lead"><b>${boss ? `${esc(boss)} gets the final say. Everybody else, make your case.` : 'On three, everybody points at one. Then settle it and tap the table\'s pick.'}</b></p><div class="grid2">${list.map((x) => `<button class="opt ctr num" data-do="pick" data-v="${x}">${say(x)}</button>`).join('')}</div>${boss ? '' : '<div class="mid"></div><button class="btn o" data-do="spin">Can\'t agree? Spin for it</button>'}`);
+      screen(g, `<h2>Whose number is closest?</h2><p class="lead">${esc(it.q)}</p><p class="lead"><b>${boss ? `${esc(boss)} gets the final say. Everybody else, make your case.` : 'Over or under both count. On three, everybody points at one. Then settle it and tap the table\'s pick.'}</b></p><div class="grid2">${list.map((x) => `<button class="opt ctr num" data-do="pick" data-v="${x}">${say(x)}</button>`).join('')}</div>${boss ? '' : '<div class="mid"></div><button class="btn o" data-do="spin">Can\'t agree? Spin for it</button>'}`);
       base(g, { pick: (v) => show(+v), spin: () => pickSomebody(g, { quit: home, how: () => how(g) }, { title: 'Who decides?', say: (w) => `${w[0]} decides!` }, (w) => choose(w[0])) });
     };
     const show = (v) => {

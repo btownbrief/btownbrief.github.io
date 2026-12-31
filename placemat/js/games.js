@@ -14,6 +14,9 @@ export const SOLO = [
   { id: 'spin', name: 'Spin the Table', bg: '#cfe6ff', on: '#1d2140', line: 'Tap where everybody\'s sitting. The arrow points right at one of you. Then answer, get your mind read, or make the news.', meta: '2 to 10 people, phone in the middle. Keeps score too',
     ic: ic('<circle cx="32" cy="32" r="21" fill="#cfe6ff"/><path d="M32 13l8 14h-4.500v14h-7V27H24z" fill="#ffc61a"/><circle cx="32" cy="6" r="5" fill="#d92b34"/><circle cx="57" cy="38" r="5" fill="#138a4e"/><circle cx="12" cy="50" r="5" fill="#7a3fc4"/>'),
     how: ['Put the phone in the middle of the table and tap where each person is sitting.', 'Tap the middle to spin. Everybody has the same chance, however you\'re squeezed in.', 'Three ways to play: answer a question, have the table read your mind, or make up the news with somebody.', 'If the phone gets moved, drag the map around until it lines up. Tap a dot to change a name or a score.'] },
+  { id: 'grab', name: 'Grab and Go', bg: '#7fd6c2', on: '#1d2140', line: 'The fries keep coming. Tap your spot to run off with yours before the raccoon comes back.', meta: '3 to 6 people, phone in the middle, about 3 minutes',
+    ic: ic('<path d="M24 26V8h6v18M31 26V4h6v22M38 26l3-17 6 1-3 16" fill="#ffc61a"/><path d="M18 24h32l-4 22H22z" fill="#d92b34"/><path d="M4 56h20M10 50l-6 6 6 5" stroke="#1f6fe0" stroke-width="4"/>'),
+    how: ['Tap where each person is sitting, then leave the phone in the middle.', 'Every few seconds more fries land, split between everybody who\'s still in. Tap your spot any time to get out and keep yours.', 'The first raccoon is just a warning. A second one takes everything from whoever\'s still in. Same for the duck, the squirrel, the ants and the dog.', 'Five runs. Most fries wins.'] },
   { id: 'close', name: 'Close Enough', bg: '#138a4e', line: 'Nobody knows the answer. Everybody guesses anyway. Can the table pick whose number is closest?', meta: '2 to 10 people. Lots of it from around here',
     ic: ic('<path d="M18 14h28v6q8 4 8 12v18q0 8-8 8H18q-8 0-8-8V32q0-8 8-12z" fill="#fff"/><path d="M16 6h32v8H16z" fill="#1f6fe0"/><circle cx="21" cy="48" r="5" fill="#d92b34"/><circle cx="33" cy="49" r="5" fill="#ffc61a"/><circle cx="45" cy="47" r="5" fill="#ef4f8f"/><circle cx="27" cy="38" r="5" fill="#138a4e"/><circle cx="39" cy="37" r="5" fill="#f57a1f"/>'),
     how: ['The phone asks for a number nobody would know. Everybody shouts a guess.', 'Type the guesses in. Then the table picks whichever one it trusts most.', 'You score if you picked the closest. Five questions, one team.'] },
@@ -58,7 +61,7 @@ export const MULTI = [
 ];
 // Cut from the menu on purpose: a few great games beat a pile of okay ones. The code still works.
 const pickFrom = (list, ids) => ids.map((id) => list.find((g) => g.id === id));
-export const ONE = pickFrom(SOLO, ['spin', 'close', 'sync', 'faker']);
+export const ONE = pickFrom(SOLO, ['spin', 'grab', 'close', 'sync', 'faker']);
 export const EVERY = pickFrom(MULTI, ['pair', 'clue', 'doodle', 'fries']);
 export const byId = (id) => [...SOLO, ...MULTI].find((g) => g.id === id);
 
