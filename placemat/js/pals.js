@@ -30,7 +30,7 @@ export function makePals(room, submit) {
       ids.forEach((id, i) => ts.push(setTimeout(() => {
         const v = viewFor(room, id); if (v.done || !v.playing) return;
         submit(id, v.phase === 'clues' ? (WORDS.find((w) => w.w === v.word)?.c || ['thing']).slice().sort(() => Math.random() - .6).slice(0, v.each) : v.phase === 'mine' ? any(MINE) : v.phase === 'order' ? order(v, id) : v.phase === 'tap' ? v.taps.map(() => +(Math.random() < .4)) : v.phase === 'guess' ? [...(v.mine ? [id] : []), ...room.g.ps.filter((x) => x !== id).sort(() => Math.random() - .5)].slice(0, v.count) : v.phase === 'pick' ? { q: 0, v: any(LIE) } : v.phase === 'make' ? (v.draw ? any(ART) : v.from ? any(DOODLE) : any(DOODLE))
-          : v.phase === 'write' ? any(v.kind === 'fib' ? LIE : LAUGH)
+          : v.phase === 'write' ? any(v.kind === 'laugh' ? LAUGH : LIE)
             : v.phase === 'vote' ? (v.kind === 'likely' ? any(room.g.ps) : any(v.opts.map((o, k) => (o.mine ? -1 : k)).filter((k) => k >= 0)))
               : { side: any(['a', 'b']), guess: Math.floor(Math.random() * 5) });
       }, 900 + i * 900 + Math.random() * 900)));

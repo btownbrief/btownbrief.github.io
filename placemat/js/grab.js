@@ -9,7 +9,7 @@ export function newRun(ids, rnd = Math.random) {
 export function flip(run) {
   if (run.over) return run; const c = run.deck.shift(); if (c === undefined) { run.over = true; return run; }
   run.card = c;
-  if (c > 0) { const each = Math.floor(c / run.in.length); run.in.forEach((i) => { run.hold[i] += each; }); run.each = each; }
+  if (c > 0) { const each = Math.floor(c * (Object.keys(run.hold).length > 6 ? 2 : 1) / run.in.length); run.in.forEach((i) => { run.hold[i] += each; }); run.each = each; }
   else if (run.seen.includes(-1 - c)) { run.bust = run.over = true; run.lost = [...run.in]; run.in.forEach((i) => { run.hold[i] = 0; }); }
   else run.seen.push(-1 - c);
   return run;

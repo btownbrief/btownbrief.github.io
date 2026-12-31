@@ -46,6 +46,9 @@ export const MULTI = [
   { id: 'doodle', name: 'Doodle Telephone', bg: '#ef4f8f', on: '#1d2140', line: 'Draw it, guess it, pass it on. Watch it fall apart.', meta: '3 to 10 phones, about 6 minutes',
     ic: ic('<path d="M8 50q10-26 18-10t14-6 16-14" stroke="#ef4f8f" stroke-width="5"/><path d="M40 28l12-20 7 4-12 20-9 5z" fill="#ffc61a"/><path d="M8 10h22v14H18l-6 6v-6H8z" fill="#fff"/>'),
     how: ['Everyone picks something silly and draws it. No words!', 'Your drawing goes to the next person, who guesses what it is.', 'The one after that draws the guess. And so on.', 'At the end, turn the pages together and see how wrong it all went.'] },
+  { id: 'tall', name: 'Too Good to Be True', bg: '#0b7a75', line: 'It really happened around here, with a piece missing. Everybody makes up the piece. Who gets fooled?', meta: '3 to 10 phones, about 6 minutes. True local stories',
+    ic: ic('<path d="M6 12h40v42H12q-6 0-6-6z" fill="#fff"/><path d="M46 24h12v24q0 6-6 6t-6-6z" fill="#ffc61a"/><path d="M14 21h24M14 44h10M30 44h8"/><path d="M14 32h24" stroke="#d92b34" stroke-width="7"/>'),
+    how: ['You get a true story from around here with a piece missing.', 'Everybody secretly makes up the missing piece.', 'The real one gets mixed in with the fakes. Pick the one you believe.', '2 points for finding the truth, 1 for every person your fake fools. Then hear the real story.'] },
   { id: 'fib', name: 'Fib', bg: '#0b7a75', line: 'What was Dad\'s worst job? He tells the truth, you all make up lies, and everybody hunts for the real one.', meta: '3 to 10 phones, about 2 minutes a person',
     ic: ic(`<circle cx="26" cy="32" r="19" fill="#ffd9b0"/><path d="M38 30l22 3-22 7z" fill="#ffd9b0"/><path d="M20 27v.1M32 27v.1M20 43q6 3 12 0"/><path d="M12 18q12-10 26 0"/>`),
     how: ['Everybody secretly answers one question about themselves.', 'One person\'s question goes up. Everyone else types a fake answer that sounds like them.', 'The fakes get mixed in with the real one. Pick the one you believe.', '2 points for finding the truth, and 1 for every person your fake fools.', 'Then make them tell the story.'] },
@@ -62,7 +65,7 @@ export const MULTI = [
 // Cut from the menu on purpose: a few great games beat a pile of okay ones. The code still works.
 const pickFrom = (list, ids) => ids.map((id) => list.find((g) => g.id === id));
 export const ONE = pickFrom(SOLO, ['spin', 'grab', 'close', 'sync', 'faker']);
-export const EVERY = pickFrom(MULTI, ['pair', 'clue', 'doodle', 'fries']);
+export const EVERY = pickFrom(MULTI, ['tall', 'pair', 'clue', 'doodle', 'fries']);
 export const byId = (id) => [...SOLO, ...MULTI].find((g) => g.id === id);
 
 export const ART = `<svg class="art" viewBox="0 0 620 210" fill="none" stroke="#1d2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Crayon drawing of a lake monster reaching for a plate of fries"><g filter="url(#wob)">

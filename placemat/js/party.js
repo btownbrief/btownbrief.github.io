@@ -158,6 +158,7 @@ const BEARDS = [
   ['#f57a1f', [[50, 34, 44], [150, 30, 50], [250, 34, 44], [66, 104, 44], [150, 96, 54], [234, 104, 44], [70, 172, 32], [230, 172, 32], [70, 224, 25], [230, 224, 25], [70, 264, 17], [230, 264, 17], [104, 62, 36], [196, 62, 36]]],
 ];
 const beard = (n) => { const [c, a] = BEARDS[n % 3], dots = (r, f) => a.map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q + r}" fill="${f}"/>`).join(''); return `<svg viewBox="0 0 300 296" aria-label="A big silly beard" role="img">${dots(5, '#1d2140')}${dots(0, c)}${a.filter((o) => o[2] !== 36 && o[2] !== 34).map(([x, y, q]) => `<path d="M${x - q * .4} ${y + q * .3}q${q * .4} ${q * .4} ${q * .8} 0" fill="none" stroke="#1d2140" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>`; };
+const gap = (q, a) => { const [x, y] = q.split('___'); return `${esc(x)}${a ? `<mark>${esc(a)}</mark>` : '<i class="gap" role="img" aria-label="blank"></i>'}${esc(y)}`; };
 const STARTS = ['I always', 'I secretly', 'I still can\'t', 'As a kid, I', 'I pretend to', 'I\'m scared of'];
 export function table({ code, name, start, resume, pretend }) {
   const me = myId(); let T, rk = '', V = null, P = null, pick = {}, wantLeave = false; netEl = 'on';
@@ -170,7 +171,7 @@ export function table({ code, name, start, resume, pretend }) {
   const isHost = () => T.host;
   const hostBtn = (label, act, cls = 'y') => (isHost() || act === 'next' ? `<button class="btn ${cls}" data-do="${act}">${label}</button>` : `<p class="lead ctr">${nm(V.host)} has the next button.</p>`);
   const who = () => V.players.filter((p) => !p.sits).map((p) => `<span class="chip ${p.done ? '' : 'wait'} ${p.on ? '' : 'off'}"><i style="--c:${CRAYON[p.c]}"></i>${esc(p.name)}${p.done ? ' ✓' : ''}</span>`).join('');
-  const waiting = () => (V.phase === 'clues' && V.mine ? `<div class="mid ctr"><h2>Eyes up! They're writing your clues.</h2><p class="lead">No peeking at anybody's phone.</p><div class="chips" id="who">${who()}</div></div>` : `<div class="mid ctr"><h2>${V.playing ? (V.about === V.me && V.phase === 'vote' ? 'Keep a straight face' : 'Sent!') : 'You\'re in the next one'}</h2><p class="lead">${V.playing ? (V.about === V.me && V.phase === 'vote' ? 'They\'re hunting for your real answer.' : 'Almost there. We won\'t wait forever.') : 'A game is already going. Hang tight.'}</p><div class="chips" id="who">${who()}</div></div>${isHost() && (V.phase !== 'tap' || V.players.filter((p) => p.done).length > 1) ? '<button class="btn o" data-do="force">Skip whoever\'s not done</button>' : ''}`);
+  const waiting = () => (V.kind === 'tall' && V.knew ? `<div class="mid ctr"><h2>That's the real answer!</h2><p class="lead">Shh. You sit out this vote. Watch them squirm.</p><div class="chips" id="who">${who()}</div></div>${isHost() ? '<button class="btn o" data-do="force">Skip whoever\'s not done</button>' : ''}` : V.phase === 'clues' && V.mine ? `<div class="mid ctr"><h2>Eyes up! They're writing your clues.</h2><p class="lead">No peeking at anybody's phone.</p><div class="chips" id="who">${who()}</div></div>` : `<div class="mid ctr"><h2>${V.playing ? (V.about === V.me && V.phase === 'vote' ? 'Keep a straight face' : 'Sent!') : 'You\'re in the next one'}</h2><p class="lead">${V.playing ? (V.about === V.me && V.phase === 'vote' ? 'They\'re hunting for your real answer.' : 'Almost there. We won\'t wait forever.') : 'A game is already going. Hang tight.'}</p><div class="chips" id="who">${who()}</div></div>${isHost() && (V.phase !== 'tap' || V.players.filter((p) => p.done).length > 1) ? '<button class="btn o" data-do="force">Skip whoever\'s not done</button>' : ''}`);
   const scores = () => `<div class="score">${V.players.filter((p) => !p.sits).sort((a, b) => b.score - a.score).map((p) => `<div><i style="--c:${CRAYON[p.c]}"></i>${esc(p.name)}<em>${p.score}</em></div>`).join('')}</div>`;
   const sharp = () => { const best = Math.max(...V.players.map((p) => p.score)), w = V.players.filter((p) => p.score === best); return best > 1 && w.length < 3 ? `<p class="lead"><b>${list(w.map((p) => esc(p.name)))}</b> read the table best, with ${best} right guesses${w.length > 1 ? ' each' : ''}.</p>` : ''; };
   const rd = () => `${V.act === 2 ? "Your own ones: " : "Round "}${V.round + 1} of ${V.rounds}`;
@@ -204,6 +205,7 @@ tap() {
       return `<h2>Now it's your turn. Is it just you?</h2><p class="lead">Write one small true thing about you that somebody else here might secretly share.</p><div class="chips">${STARTS.map((t, i) => `<button class="chip" data-do="starts" data-v="${i}">${esc(t)}…</button>`).join('')}</div>${write('I wave at dogs, not their owners', 70, 'Send it in, no name on it')}<p class="lead">Everyone reads it, but nobody finds out it was you unless somebody matches.</p><button class="btn o" data-do="skip">Skip me</button>`;
     },
     hands() {
+      if (V.kind === 'tall') return `<p class="lead">Somebody made these up</p><h2 class="tale">${gap(V.q)}</h2><div class="stack">${V.opts.sort((x, y) => x.votes.length - y.votes.length).map((o, i) => `<div class="opt pop" style="animation-delay:${Math.min(i, 6) * .5}s">${esc(o.text)}<small>${list(o.by.map(nm))} wrote it. ${o.votes.length ? `Fooled ${list(o.votes.map(nm))}!` : 'Fooled nobody.'}</small></div>`).join('')}</div><div class="mid"></div>${hostBtn('So what really happened?', 'next')}`;
       return `<div class="mid ctr" id="pre"><h2>Hold your phone under your chin, screen facing out</h2><p class="lead">Then look around the table. ${V.count === 2 ? 'Two' : 'Three'} of you are about to grow a beard.</p><p class="count" id="cd3" aria-live="assertive">5</p></div><div id="hu" class="face" hidden>${V.mine ? `${beard(V.round || 0)}<p class="count">It's me!</p>` : '<p class="count">Not me!</p><p class="lead">Look up. Who\'s got a beard?</p>'}</div><div id="hb" class="hb" hidden>${hostBtn('Who saw it coming?', 'next')}</div>`;
     },
     order() {
@@ -231,6 +233,7 @@ tap() {
       return `<h2>Pick one about you</h2><p class="lead">Answer it for real. Choose one they won't already know. It stays secret until your turn.</p><div class="stack">${V.ask.map((q, i) => `<button class="opt" data-do="ask" data-v="${i}" aria-pressed="false">${esc(q)}</button>`).join('')}</div>${write('Your real answer, a few words', 50, 'Keep it secret')}`;
     },
     write() {
+      if (V.kind === 'tall') return `<p class="lead">${rd()}. This really happened</p><h2 class="tale">${gap(V.q)}</h2><p class="lead">Make up the missing piece. Something people might believe.</p>${write('A few words', 40, 'Slip it in')}<div class="two"><button class="link" data-do="skip">I've got nothing</button>${V.swap ? '<button class="link" data-do="mv" data-v="swap">Different story</button>' : ''}</div>`;
       if (V.kind === 'fib' && V.about === V.me) return `<p class="lead">${rd()}. This one's about you</p><h2>${esc(V.q)}</h2><p class="lead">They're all making up your answer right now. Add a fake of your own to throw them off.</p>${write('A fake that sounds like you', 50, 'Sneak it in')}<button class="btn o" data-do="skip">I've got nothing</button>`;
       if (V.kind === 'fib') return `<p class="lead">${rd()}</p><h2>${esc(V.q)}</h2><p class="lead">Only ${nm(V.about)} knows. Make up an answer that sounds like them.</p>${write('Your fake answer', 50, 'Tell the lie')}`;
       return `<p class="lead">${rd()}</p><h2>${esc(V.q)}</h2>${write('Make them laugh', 90)}`;
@@ -238,6 +241,7 @@ tap() {
     vote() {
       const er = '<p class="err" id="er" role="alert" hidden></p>';
       if (V.kind === 'likely') return `<p class="lead">${rd()}. Who here is most likely to</p><h2>${esc(V.q)}?</h2><div class="stack">${V.players.filter((p) => !p.sits).map((p) => `<button class="opt" data-do="vote" data-v="${p.id}">${esc(p.name)}${p.id === V.me ? ' (you)' : ''}</button>`).join('')}</div>${er}`;
+      if (V.kind === 'tall') return `<p class="lead">One of these is true. Which one?</p><h2 class="tale">${gap(V.q)}</h2><div class="stack">${V.opts.map((o, i) => `<button class="opt" data-do="vote" data-v="${i}" ${o.mine ? 'disabled' : ''}>${esc(o.text)}${o.mine ? '<small>Yours</small>' : ''}</button>`).join('')}</div>${er}`;
       return `<p class="lead">${V.kind === 'fib' ? `Which one did ${nm(V.about)} really write?` : 'Which is the funniest?'}</p><h2>${esc(V.q)}</h2><div class="stack">${V.opts.map((o, i) => `<button class="opt" data-do="vote" data-v="${i}" ${o.mine ? 'disabled' : ''}>${esc(o.text)}${o.mine ? '<small>Yours</small>' : ''}</button>`).join('')}</div>${er}`;
     },
     answer() {
@@ -272,6 +276,10 @@ tap() {
           <div class="two"><div class="stack" style="align-content:start"><b>${esc(V.q.a)}</b><div class="chips">${a.map(tag).join('') || 'Nobody'}</div></div><div class="stack" style="align-content:start"><b>${esc(V.q.b)}</b><div class="chips">${b.map(tag).join('') || 'Nobody'}</div></div></div>
           <p class="paper lead pop">${esc(V.q.ask)}</p>${pts[V.me] !== undefined ? `<p class="lead">Your guess got you ${pts[V.me]} point${pts[V.me] === 1 ? '' : 's'}.</p>` : ''}${foot}`;
       }
+      if (V.kind === 'tall') {
+        const t = V.opts.find((o) => o.truth), bit = V.opts.some((o) => o.votes.length);
+        return `<p class="lead">${!bit ? 'Not enough fakes to vote on, so here it is.' : t.votes.length ? `${list(t.votes.map(nm))} found it.` : 'Nobody believed it, but it\'s true.'}${V.who.length ? ` ${list(V.who.map(nm))} already knew.` : ''}</p><h2 class="tale pop">${gap(V.q, V.a)}</h2><p class="paper lead"><span>${esc(V.r)}</span></p><p class="lead"><b>Now talk.</b> ${esc(V.ask)}</p><p class="told">From <a href="${esc(V.u)}" target="_blank" rel="noopener">${esc(V.s)}</a></p>${foot.replace('Next round', 'Next story')}`;
+      }
       const os = V.opts.slice().sort((x, y) => (V.kind === 'fib' ? x.truth - y.truth : 0) || y.votes.length - x.votes.length).filter((o) => o.truth || o.by.length || o.votes.length);
       return `<h2>${esc(V.q)}</h2><div class="stack">${os.map((o) => `<div class="opt ${o.truth || (V.kind === 'laugh' && o === os[0] && o.votes.length) ? 'truth' : ''}">${esc(o.text)}<small>${o.truth ? 'The truth' : `by ${o.by.map(nm).join(' and ')}`}${o.votes.length ? `. ${V.kind === 'fib' ? (o.truth ? 'Found by' : 'Fooled') : `${o.votes.length} vote${o.votes.length === 1 ? '' : 's'} from`} ${o.votes.map(nm).join(', ')}` : ''}</small></div>`).join('')}</div>${V.kind === 'fib' ? `<p class="paper lead pop">${V.about === V.me ? 'Go on, tell them the story.' : `${nm(V.about)}, there has to be a story there.`}</p>` : ''}${foot}`;
     },
@@ -283,6 +291,10 @@ tap() {
         return `<h2>${none ? 'Not one match. Honestly impressive.' : 'What this table has in common'}</h2>${V.twins ? `<p class="paper lead pop"><span><b>Most alike: ${list(V.twins.who.map(nm))}.</b> You both said yes to ${V.twins.n} of the same things.</span></p>` : ''}${sharp()}<div class="stack">${V.found.slice().reverse().map((f) => `<div class="opt">${list(f.who.map(nm))}<small>${line(f)}</small></div>`).join('')}${V.crowd.slice(-4).map((c) => `<div class="opt truth">${c.all ? 'Every one of you' : `${c.n} of you`}<small>${line(c)}</small></div>`).join('')}</div>${V.lonely ? `<p class="paper lead"><span>Just between us: “${esc(V.lonely)}” was only you. We'll never tell.</span></p>` : ''}<div class="mid"></div>${isHost() ? '<button class="btn y" data-do="replay">Go again, all new ones</button>' : ''}${hostBtn('Pick another game', 'lobby', 'o')}`;
       }
       if (V.kind === 'doodle') return `<h2>How did we get here?</h2><div class="stack">${V.trips.map((t) => `<div class="opt"><small>${esc(t.from)}</small>${t.to ? `became “${esc(t.to)}”` : 'Nobody got to guess'}</div>`).join('')}</div><p class="lead">Point at the best one on three.</p><div class="mid"></div>${isHost() ? '<button class="btn y" data-do="replay">Draw some more</button>' : ''}${hostBtn('Pick another game', 'lobby', 'o')}`;
+      if (V.kind === 'tall') {
+        const top = Math.max(...V.players.map((p) => p.score)), w = V.players.filter((p) => p.score === top && !p.sits);
+        return `<h2>${top ? `${list(w.map((p) => esc(p.name)))} ${w.length > 1 ? 'tie' : 'wins'}!` : 'Nobody fooled anybody.'}</h2>${scores()}<p class="lead"><b>And these are all true:</b></p><div class="stack">${V.told.map((x) => `<div class="opt"><span>${gap(x.q, x.a)}</span><small><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.s)}</a></small></div>`).join('')}</div><div class="mid"></div>${isHost() ? '<button class="btn y" data-do="replay">Three more stories</button>' : ''}${hostBtn('Pick another game', 'lobby', 'o')}`;
+      }
       const best = Math.max(...V.players.map((p) => p.score)), w = V.players.filter((p) => p.score === best && !p.sits);
       return `<div class="ctr stack"><p class="lead">${w.length > 1 ? 'It\'s a tie!' : 'The winner is'}</p><p class="big pop">${w.map((p) => esc(p.name)).join(' and ')}</p><p class="lead">Loser gets the ketchup.</p></div>${scores()}<div class="mid"></div>${hostBtn('Pick another game', 'lobby')}`;
     },
@@ -296,7 +308,7 @@ tap() {
   function show(v) {
     if (over) return; V = v; const collect = COLLECTS.includes(v.phase);
     const wait = collect && (v.done || !v.playing);
-    const k = [v.key, v.page ?? '', wait, collect ? '' : T?.host, v.phase === 'lobby' ? JSON.stringify(v.players.map((p) => [p.id, p.on])) : ''].join('|');
+    const k = [v.key, v.page ?? '', wait, collect && !wait ? '' : T?.host, wait && v.phase === 'tap' ? v.players.filter((p) => p.done).length > 1 : '', v.phase === 'lobby' ? JSON.stringify(v.players.map((p) => [p.id, p.on])) : ''].join('|');
     if (k === rk) { const w = $('#who'); if (w) w.innerHTML = who(); return; }
     rk = k; shown = Date.now(); P?.done(); P = null;
     const g = v.kind ? byId(v.kind) : HOME, y = v.phase === 'lobby' ? scrollY : 0;

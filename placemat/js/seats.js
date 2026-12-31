@@ -134,7 +134,7 @@ export function spin() {
         on({ ...a, help: () => show(true), read });
       };
       const read = () => {
-        const fill = (t) => esc(t).replace('{1}', `<mark>${n1}'s word</mark>`).replace('{2}', `<mark>${n2}'s word</mark>`);
+        const fill = (t) => esc(t).replace('{1}', `<span class="fill"><i></i><small>${n1}</small></span>`).replace('{2}', `<span class="fill"><i></i><small>${n2}</small></span>`);
         screen(g, `<p class="lead">Read it in your best news voice. Put the words in.</p><div class="paper flash pop"><b>Breaking News</b><p>${fill(story)}</p></div><p class="lead">${n1} said ${esc(c1.toLowerCase())}. ${n2} said ${esc(c2.toLowerCase())}.</p><div class="mid"></div><button class="btn y" data-do="go">Next story</button><button class="link" data-do="menu">Play it another way</button>`);
         on({ ...a, go: round, menu });
       };
@@ -180,7 +180,7 @@ export function grab() {
   };
   const tapOut = () => { document.querySelectorAll('#tm .dot').forEach((el) => { el.onpointerdown = (e) => { e.preventDefault(); out(el); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); out(el); } }; }); };
   const out = (el) => { // fast and in place, so several people can grab at the same moment
-    if (!live || !F.leaveRun(run, el.dataset.id, bank)) return; buzz(50); el.classList.add('gone'); $('b', el).textContent = bank[el.dataset.id]; if (run.over) { stop(); live = false; clock = setTimeout(over, 700); }
+    if (!live || !F.leaveRun(run, el.dataset.id, bank)) return; buzz(50); el.classList.add('gone'); $('b', el).textContent = bank[el.dataset.id]; if ($('small', el).textContent === 'holding') $('small', el).textContent = 'saved'; if (run.over) { stop(); live = false; clock = setTimeout(over, 700); }
   };
   function pause() {
     if (!live || !clock) return; stop(); live = false; left = Math.max(800, due - Date.now());
