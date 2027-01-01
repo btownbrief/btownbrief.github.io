@@ -5,6 +5,7 @@ import { byId } from './games.js';
 import { stories, DECKS } from './news.js';
 import { pickSomebody, seatNames, seatNamed } from './seats.js';
 export { spin, grab } from './seats.js';
+export { first } from './first.js';
 
 const home = () => { location.hash = ''; };
 const base = (g, a) => on({ quit: home, how: () => how(g), ...a });

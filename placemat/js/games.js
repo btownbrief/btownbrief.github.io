@@ -20,6 +20,9 @@ export const SOLO = [
   { id: 'close', name: 'Close Enough', bg: '#138a4e', line: 'Nobody knows the answer. Everybody guesses anyway. Can the table pick whose number is closest?', meta: '2 to 10 people. Lots of it from around here',
     ic: ic('<path d="M18 14h28v6q8 4 8 12v18q0 8-8 8H18q-8 0-8-8V32q0-8 8-12z" fill="#fff"/><path d="M16 6h32v8H16z" fill="#1f6fe0"/><circle cx="21" cy="48" r="5" fill="#d92b34"/><circle cx="33" cy="49" r="5" fill="#ffc61a"/><circle cx="45" cy="47" r="5" fill="#ef4f8f"/><circle cx="27" cy="38" r="5" fill="#138a4e"/><circle cx="39" cy="37" r="5" fill="#f57a1f"/>'),
     how: ['The phone asks for a number nobody would know. Everybody shouts a guess.', 'Type the guesses in. Then the table picks whichever one it trusts most.', 'You score if you picked the closest. Five questions, one team.'] },
+  { id: 'first', name: 'Which Came First?', bg: '#ef4f8f', on: '#1d2140', line: 'Which happened first? Three, two, one, point.', meta: 'Any number, one phone in the middle, about 3 minutes',
+    ic: ic('<path d="M12 8h40v19H12z" fill="#ffc61a"/><path d="M12 37h40v19H12z" fill="#cfe6ff"/><path d="M20 18h10M20 47h23"/><path d="M43 10v15M39 14l4-4 4 4" stroke="#d92b34"/><path d="M5 32h54" stroke="#ef4f8f"/>'),
+    how: ['Phone in the middle. Read both cards.', 'Tap Count us in. On POINT! everybody points at the earlier one.', 'Show us reveals the dates. Keep your count on your fingers.', 'Five pairs. Last one counts double. Stop any time.'] },
   { id: 'president', name: 'Guess the President', bg: '#d92b34', line: 'Five clues, from sneaky to obvious. Guess early for more points.', meta: '2 or more people',
     ic: ic('<path d="M17 60q0-14 15-14t15 14" fill="#1f6fe0"/><circle cx="32" cy="34" r="13" fill="#ffd9b0"/><path d="M20 38q3 13 12 13t12-13q-5 5-12 4-7 1-12-4z" fill="#1d2140"/><path d="M12 21h40M20 20V5h24v15z" fill="#1d2140"/><path d="M20 15h24" stroke="#d92b34"/><path d="M28 32v.1M36 32v.1"/>'),
     how: ['Put the phone in the middle. Someone reads the first clue out loud.', 'Anybody can shout one guess per clue.', 'Nobody has it? Show the next clue. It\'s worth one point less.', 'Tap who got it, and go again.'] },
@@ -64,7 +67,7 @@ export const MULTI = [
 ];
 // Cut from the menu on purpose: a few great games beat a pile of okay ones. The code still works.
 const pickFrom = (list, ids) => ids.map((id) => list.find((g) => g.id === id));
-export const ONE = pickFrom(SOLO, ['spin', 'grab', 'close', 'sync', 'faker']);
+export const ONE = pickFrom(SOLO, ['spin', 'grab', 'first', 'close', 'sync']);
 export const EVERY = pickFrom(MULTI, ['tall', 'pair', 'clue', 'doodle', 'fries']);
 export const byId = (id) => [...SOLO, ...MULTI].find((g) => g.id === id);
 

@@ -171,3 +171,31 @@ mark{background:var(--yel);color:var(--ink);border-radius:8px;padding:0 7px}
 h2.tale{font-size:clamp(23px,6.6vw,30px);line-height:1.25}.gap{display:inline-block;width:3.2em;height:.18em;background:var(--yel);border-radius:3px;vertical-align:-.1em}.tale mark,.opt mark{background:var(--yel);color:var(--ink);border-radius:6px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .told{font-size:15px}.told a,.opt a{color:inherit;display:inline-block;padding:8px 0}
 .fill{display:inline-grid;justify-items:center;vertical-align:top;min-width:3em}.fill i{width:100%;height:1.05em;border-bottom:4px solid var(--yel)}.fill small{font-size:13px;line-height:1.3;font-weight:800}
+
+/* The cards stay put while everybody points. */
+.first>.in{gap:10px}
+.first-body{display:flex;flex:1;flex-direction:column;gap:8px}
+.first-progress{font-size:15px;font-weight:800}
+.first h2{font-size:26px}
+.first-note{font-size:17px;font-weight:700}
+.first-pair{display:flex;flex:1;flex-direction:column;justify-content:center;gap:8px}
+.first-card{display:flex;flex-direction:column;justify-content:center;gap:4px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;min-height:140px;text-align:center}
+.first-card h3{font-size:clamp(25px,7.3vw,34px);line-height:1.12;overflow-wrap:anywhere}
+.first-beat{min-height:56px;display:grid;place-items:center;font:900 clamp(22px,7vw,34px)/1 var(--disp);text-align:center}
+
+.first-go{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));flex:none;box-shadow:0 0 0 6px var(--g)}
+.first .revealed{gap:6px}
+.revealed .first-pair{flex:none;gap:6px}
+.revealed .first-card{min-height:0;padding:7px 12px}
+.revealed .earlier{background:var(--yel);padding:10px 12px;min-height:104px}
+.revealed .earlier h3{font-size:28px}
+.revealed .later{margin:0 12px}
+.revealed .later h3{font-size:18px}
+.first-card p{font-size:16px;font-weight:700}
+.first h2.first-say{font-size:22px;line-height:1.12}
+.first-talk{font-size:16px;line-height:1.3;padding:10px 12px;border-radius:12px}
+.first-sources{display:flex;gap:12px;margin-top:auto}
+.first-sources a{display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:700;text-underline-offset:3px}
+.first :focus-visible{outline-color:var(--ink)}
+.first h2:focus{outline:0}
+.first-beat.go{font:900 44px/1 var(--disp)}
